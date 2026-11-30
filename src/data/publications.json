@@ -1,5 +1,98 @@
 [
   {
+    "paperId": "epmc:MED:43099475",
+    "title": "Agreement between AI-based automated and expert-defined manual whole-body tumor volume assessment in [18F]FDG-PET/CT of NSCLC patients",
+    "authors": [
+      "Ricarda Ebner",
+      "Maurice M Heimer",
+      "Emma Zöller",
+      "Felix L Herr",
+      "Christian A Dascalescu",
+      "Moritz L Schnitzer",
+      "Johannes Rübenthaler",
+      "Matthias P Fabritius",
+      "Bastian O Sabel",
+      "Gabriel T Sheikh",
+      "Konrad Klimek",
+      "Amanda Tufman",
+      "Michael Ingrisch",
+      "Jens Ricke",
+      "Lalith K Shiyam Sundar",
+      "Rudolf A Werner",
+      "Clemens C Cyran"
+    ],
+    "groupAuthors": [
+      "Lalith Kumar Shiyam Sundar"
+    ],
+    "year": 2026,
+    "venue": "BMC medical imaging",
+    "publicationDate": "2026-11-26",
+    "citationCount": 0,
+    "citationSource": "Europe PMC",
+    "citationUrl": "https://europepmc.org/article/MED/43099475",
+    "doi": "10.1186/s12880-026-03039-y",
+    "pubmedId": "43099475",
+    "publicationTypes": [
+      "Comparative Study",
+      "research-article",
+      "Journal Article"
+    ],
+    "source": "europe-pmc",
+    "sourceUrl": "https://europepmc.org/article/MED/43099475"
+  },
+  {
+    "paperId": "epmc:MED:43077934",
+    "title": "The autoPET3 challenge: Automated lesion segmentation in whole-body PET/CT - Multitracer multicenter generalization",
+    "authors": [
+      "Jakob Dexl",
+      "Katharina Jeblick",
+      "Andreas Mittermeier",
+      "Balthasar Schachtner",
+      "Anna Theresa Stüber",
+      "Johanna Topalis",
+      "Maximilian Rokuss",
+      "Fabian Isensee",
+      "Klaus H Maier-Hein",
+      "Hamza Kalisch",
+      "Jens Kleesiek",
+      "Constantin M Seibold",
+      "Hussain Alasmawi",
+      "Lap Yan Lennon Chan",
+      "Yixuan Yuan",
+      "Alexander Jaus",
+      "Rainer Stiefelhagen",
+      "Pauline Ornela Megne Choudja",
+      "Konstantin Nikolaou",
+      "Christian La Fougère",
+      "Sergios Gatidis",
+      "Matthias P Fabritius",
+      "Maurice Heimer",
+      "Gizem Abaci",
+      "Lalith Kumar Shiyam Sundar",
+      "Rudolf A Werner",
+      "Jens Ricke",
+      "Clemens C Cyran",
+      "Thomas Küstner",
+      "Michael Ingrisch"
+    ],
+    "groupAuthors": [
+      "Lalith Kumar Shiyam Sundar"
+    ],
+    "year": 2026,
+    "venue": "Medical image analysis",
+    "publicationDate": "2026-11-19",
+    "citationCount": 0,
+    "citationSource": "Europe PMC",
+    "citationUrl": "https://europepmc.org/article/MED/43077934",
+    "doi": "10.1016/j.media.2026.104400",
+    "pubmedId": "43077934",
+    "publicationTypes": [
+      "Journal Article"
+    ],
+    "source": "europe-pmc",
+    "sourceUrl": "https://europepmc.org/article/MED/43077934"
+  },
+  {
     "paperId": "epmc:MED:42816125",
     "title": "Fully Automated Segmentation of [18F]FDG and [68Ga]/[18F]PSMA PET/CT Images via Data-Centric Deep Learning",
     "authors": [
@@ -67,6 +160,45 @@
     ],
     "source": "europe-pmc",
     "sourceUrl": "https://europepmc.org/article/MED/42816125"
+  },
+  {
+    "paperId": "epmc:MED:43023869",
+    "title": "Hepatic steatosis in primary aldosteronism, Cushing's syndrome, and mild autonomous cortisol secretion: metabolic and hormonal associations",
+    "authors": [
+      "Tugce Apaydin",
+      "Júnia R O L Schweizer",
+      "Isabel Stüfchen",
+      "Elisabeth Nowak",
+      "Matthias Oettle",
+      "Moritz Schrenk",
+      "Markus Kroiss",
+      "Martin Reincke",
+      "Nicole Reisch",
+      "Jens Ricke",
+      "Max Seidensticker",
+      "Matthias P Fabritius",
+      "Lalith Kumar Shiyam Sundar",
+      "Moritz Wildgruber",
+      "Christine Schmid-Tannwald",
+      "Friederike Völter",
+      "Nabeel Mansour"
+    ],
+    "groupAuthors": [
+      "Lalith Kumar Shiyam Sundar"
+    ],
+    "year": 2026,
+    "venue": "Endocrine connections",
+    "publicationDate": "2026-11-01",
+    "citationCount": 0,
+    "citationSource": "Europe PMC",
+    "citationUrl": "https://europepmc.org/article/MED/43023869",
+    "doi": "10.1530/ec-26-0493",
+    "pubmedId": "43023869",
+    "publicationTypes": [
+      "Journal Article"
+    ],
+    "source": "europe-pmc",
+    "sourceUrl": "https://europepmc.org/article/MED/43023869"
   },
   {
     "paperId": "epmc:MED:42957205",
@@ -375,7 +507,7 @@
     "year": 2026,
     "venue": "AI and ethics",
     "publicationDate": "2025-12-10",
-    "citationCount": 1,
+    "citationCount": 2,
     "citationSource": "Europe PMC",
     "citationUrl": "https://europepmc.org/article/MED/41395256",
     "doi": "10.1007/s43681-025-00837-y",

@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-11-26",
+    "title": "New paper: Agreement between AI-based automated and expert-defined manual whole-body tumor volume assessment in [18F]FDG-PET/CT of NSCLC patients",
+    "description": "Published in BMC medical imaging.",
+    "type": "publication",
+    "link": "https://doi.org/10.1186/s12880-026-03039-y"
+  },
+  {
+    "date": "2026-11-19",
+    "title": "New paper: The autoPET3 challenge: Automated lesion segmentation in whole-body PET/CT - Multitracer multicenter generalization",
+    "description": "Published in Medical image analysis.",
+    "type": "publication",
+    "link": "https://doi.org/10.1016/j.media.2026.104400"
+  },
+  {
+    "date": "2026-11-01",
+    "title": "New paper: Hepatic steatosis in primary aldosteronism, Cushing's syndrome, and mild autonomous cortisol secretion: metabolic and hormonal associations",
+    "description": "Published in Endocrine connections.",
+    "type": "publication",
+    "link": "https://doi.org/10.1530/ec-26-0493"
+  },
+  {
     "date": "2026-07-02",
     "title": "Hagen Lamprecht and Peter Benedict Schildberg join as doctoral researchers",
     "description": "DIGITX welcomes two doctoral researchers: Hagen Lamprecht, building autonomous agentic research systems for healthcare, and Peter Benedict Schildberg, developing temporal knowledge graphs for clinical data.",
