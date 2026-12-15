@@ -1,5 +1,58 @@
 [
   {
+    "paperId": "epmc:MED:43077934",
+    "title": "The autoPET3 challenge: Automated lesion segmentation in whole-body PET/CT - Multitracer multicenter generalization",
+    "authors": [
+      "Jakob Dexl",
+      "Katharina Jeblick",
+      "Andreas Mittermeier",
+      "Balthasar Schachtner",
+      "Anna Theresa Stüber",
+      "Johanna Topalis",
+      "Maximilian Rokuss",
+      "Fabian Isensee",
+      "Klaus H Maier-Hein",
+      "Hamza Kalisch",
+      "Jens Kleesiek",
+      "Constantin M Seibold",
+      "Hussain Alasmawi",
+      "Lap Yan Lennon Chan",
+      "Yixuan Yuan",
+      "Alexander Jaus",
+      "Rainer Stiefelhagen",
+      "Pauline Ornela Megne Choudja",
+      "Konstantin Nikolaou",
+      "Christian La Fougère",
+      "Sergios Gatidis",
+      "Matthias P Fabritius",
+      "Maurice Heimer",
+      "Gizem Abaci",
+      "Lalith Kumar Shiyam Sundar",
+      "Rudolf A Werner",
+      "Jens Ricke",
+      "Clemens C Cyran",
+      "Thomas Küstner",
+      "Michael Ingrisch"
+    ],
+    "groupAuthors": [
+      "Lalith Kumar Shiyam Sundar"
+    ],
+    "year": 2027,
+    "venue": "Medical image analysis",
+    "publicationDate": "2026-11-19",
+    "citationCount": 2,
+    "citationSource": "Europe PMC",
+    "citationUrl": "https://europepmc.org/article/MED/43077934",
+    "doi": "10.1016/j.media.2026.104400",
+    "pubmedId": "43077934",
+    "publicationTypes": [
+      "Multicenter Study",
+      "Journal Article"
+    ],
+    "source": "europe-pmc",
+    "sourceUrl": "https://europepmc.org/article/MED/43077934"
+  },
+  {
     "paperId": "epmc:MED:43099475",
     "title": "Agreement between AI-based automated and expert-defined manual whole-body tumor volume assessment in [18F]FDG-PET/CT of NSCLC patients",
     "authors": [
@@ -39,58 +92,6 @@
     ],
     "source": "europe-pmc",
     "sourceUrl": "https://europepmc.org/article/MED/43099475"
-  },
-  {
-    "paperId": "epmc:MED:43077934",
-    "title": "The autoPET3 challenge: Automated lesion segmentation in whole-body PET/CT - Multitracer multicenter generalization",
-    "authors": [
-      "Jakob Dexl",
-      "Katharina Jeblick",
-      "Andreas Mittermeier",
-      "Balthasar Schachtner",
-      "Anna Theresa Stüber",
-      "Johanna Topalis",
-      "Maximilian Rokuss",
-      "Fabian Isensee",
-      "Klaus H Maier-Hein",
-      "Hamza Kalisch",
-      "Jens Kleesiek",
-      "Constantin M Seibold",
-      "Hussain Alasmawi",
-      "Lap Yan Lennon Chan",
-      "Yixuan Yuan",
-      "Alexander Jaus",
-      "Rainer Stiefelhagen",
-      "Pauline Ornela Megne Choudja",
-      "Konstantin Nikolaou",
-      "Christian La Fougère",
-      "Sergios Gatidis",
-      "Matthias P Fabritius",
-      "Maurice Heimer",
-      "Gizem Abaci",
-      "Lalith Kumar Shiyam Sundar",
-      "Rudolf A Werner",
-      "Jens Ricke",
-      "Clemens C Cyran",
-      "Thomas Küstner",
-      "Michael Ingrisch"
-    ],
-    "groupAuthors": [
-      "Lalith Kumar Shiyam Sundar"
-    ],
-    "year": 2026,
-    "venue": "Medical image analysis",
-    "publicationDate": "2026-11-19",
-    "citationCount": 0,
-    "citationSource": "Europe PMC",
-    "citationUrl": "https://europepmc.org/article/MED/43077934",
-    "doi": "10.1016/j.media.2026.104400",
-    "pubmedId": "43077934",
-    "publicationTypes": [
-      "Journal Article"
-    ],
-    "source": "europe-pmc",
-    "sourceUrl": "https://europepmc.org/article/MED/43077934"
   },
   {
     "paperId": "epmc:MED:42816125",
@@ -195,6 +196,7 @@
     "doi": "10.1530/ec-26-0493",
     "pubmedId": "43023869",
     "publicationTypes": [
+      "research-article",
       "Journal Article"
     ],
     "source": "europe-pmc",
