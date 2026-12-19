@@ -178,11 +178,6 @@
 .quiet .room-actions:has(:focus-visible) > * {
   opacity: 1;
 }
-#home:is([data-current="home"], [data-current="research"]) header {
-  transition:
-    background-color 0.17s ease-out,
-    color 0.15s ease-out;
-}
 @media (prefers-reduced-motion: reduce) {
   .quiet :is(.players, .room-actions) {
     transform: none;

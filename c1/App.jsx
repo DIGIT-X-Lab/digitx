@@ -35,6 +35,7 @@ import { navRedesign, contactEmail, legal, profiles } from "@/content/site";
 import { CollabMap } from "@/site/redesign/CollabMap";
 import { Home } from "./home/Home";
 import { useDesk } from "./desk";
+import { useChapterMotion } from "./chapterMotion";
 import { StaggeredMenu } from "./Drawer";
 import news from "@/data/news.json";
 
@@ -1043,6 +1044,7 @@ function Panel({ stack, close, back }) {
 export function App() {
   const { t } = useLanguage();
   useDesk();
+  useChapterMotion();
   useLayoutEffect(() => {
     if (!location.hash) return;
     const initialHash = location.hash;
@@ -1082,9 +1084,7 @@ export function App() {
         const seen = chapters.filter(
           (c) =>
             c.getBoundingClientRect().top - depth <=
-            (c.id === "research"
-              ? masthead.offsetHeight + 1
-              : Math.max(108, innerHeight * 0.19)),
+            masthead.offsetHeight + 1,
         );
         setCurrent(seen.at(-1)?.id || "home");
       });

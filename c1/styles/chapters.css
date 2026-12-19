@@ -1,0 +1,54 @@
+/* Keep the paper edge inside the receiving section's stacking context. */
+@media (prefers-reduced-motion: no-preference) {
+  #home > main > section[id] {
+    isolation: isolate;
+  }
+  :is(#tools, #projects, #publications) {
+    background-color: var(--paper);
+  }
+  .recede {
+    overflow: clip;
+  }
+  .recede > :not(.reading-area) {
+    translate: 0 var(--lag);
+  }
+  .recede:not(:has(:focus-visible))::after,
+  .arrive::before,
+  #publications.carry-colour::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+  }
+  .recede:not(:has(:focus-visible))::after {
+    inset: 0;
+    z-index: 3;
+    background: var(--ink);
+    opacity: var(--shade);
+  }
+  .arrive::before {
+    inset: auto 0 100%;
+    height: clamp(22px, 3.2vw, 55px);
+    background: linear-gradient(to top, rgb(20 16 9 / 10%), transparent);
+    opacity: var(--edge-opacity);
+  }
+  /* Continue the three actual card edges behind the publication heading.
+     The background is clipped independently from the type and search controls. */
+  #publications.carry-colour::before {
+    inset: 0 0 auto;
+    height: var(--carry-height);
+    z-index: -1;
+    background: linear-gradient(to right,
+      var(--sun) 0% 33.333333%, var(--rose) 33.333333% 66.666667%, var(--sky) 66.666667% 100%);
+    clip-path: polygon(
+      0 0, 100% 0, 100% var(--strip-2), 66.666667% var(--strip-2),
+      66.666667% var(--strip-1), 33.333333% var(--strip-1), 33.333333% var(--strip-0), 0 var(--strip-0)
+    );
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  /* ARCHE is the final full-width card on phones. */
+  #publications.carry-colour::before {
+    background: var(--sky);
+    clip-path: inset(0 0 calc(100% - var(--strip-1)));
+  }
+}

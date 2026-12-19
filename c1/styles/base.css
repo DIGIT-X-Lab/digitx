@@ -212,10 +212,8 @@ header {
   display: flex;
   align-items: center;
   gap: 2.1vw;
+  /* Change both colours together at the chapter edge so the text stays legible. */
   background: var(--paper);
-  transition:
-    background 0.34s,
-    color 0.3s;
 }
 .lab-identity {
   display: flex;
