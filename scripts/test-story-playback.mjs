@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import * as data from '../public/previews/digitx-story-data.mjs';
 
 const source = (await readFile(new URL('../public/previews/digitx-story.mjs', import.meta.url), 'utf8')).replace(/^import .*;\n/gm, '');
-async function boot({ reduced = false, search = '?from=47.9' } = {}) {
+async function boot({ reduced = false, search = '?from=47.9', earlyChapter, loadError = false } = {}) {
   const elements = new Map(), events = new Map(), frames = new Map(), effects = [];
   let frameId = 0, reducedChange;
   const element = key => {
@@ -21,8 +21,14 @@ async function boot({ reduced = false, search = '?from=47.9' } = {}) {
   };
   const preference = { matches: reduced, addEventListener(_, fn) { reducedChange = fn; } };
   const document = {
-    hidden: false, activeElement: null, body: { classList: { add() {} } }, fonts: { load: async () => [] },
-    querySelector: element, querySelectorAll: () => [], getElementById: element,
+    hidden: false, activeElement: null, body: { classList: { add() {} } }, fonts: { load: async () => {
+      // Chapter controls are interactive while the controller awaits assets.
+      if (earlyChapter != null) events.get(`chapter-${earlyChapter}:click`)();
+      if (loadError) throw new Error('Artwork unavailable');
+      return [];
+    } },
+    querySelector: element, getElementById: element,
+    querySelectorAll: selector => selector === '[data-chapter]' ? data.chapters.map((_, i) => element(`chapter-${i}`)) : [],
     addEventListener(name, fn) { events.set(name, fn); },
   };
   const parent = { postMessage() {} };
@@ -88,3 +94,12 @@ const quietEmbed = await boot({ reduced: true, search: '?embed=1' });
 quietEmbed.visible(true);
 assert.equal(quietEmbed.frames.size, 0, 'Embedded autoplay must honour reduced motion.');
 console.log('PASS: embedded visibility, one-shot autoplay, sender checks and reduced motion.');
+
+for (const reduced of [true, false]) {
+  for (const loadError of [false, true]) {
+    const early = await boot({ search: '?layout=c1', earlyChapter: 4, reduced, loadError });
+    assert.equal(early.player.state().stage, 5, 'Loading must preserve a selected chapter.');
+    assert.equal(early.player.state().playing, false, 'Loading must not start playback after a manual seek.');
+  }
+}
+console.log('PASS: an early chapter selection survives loading, reduced motion and artwork failure.');

@@ -28,7 +28,7 @@ const animated = motions.map(spec => ({ spec, element: document.getElementById(s
 $('#chapters').innerHTML = chapters.map((chapter, i) => `<button class="chapter" type="button" data-chapter="${i}" aria-label="Show stage ${i + 1}: ${chapter.name}"><span class="chapter-number">0${i + 1}</span>${chapter.name}</button>`).join('');
 const chapterButtons = [...document.querySelectorAll('[data-chapter]')];
 let time = 0, effectsTime = 0, playing = false, ready = false, raf = 0, lastTimestamp = null, previousChapter = -1;
-let embedStarted = false;
+let embedStarted = false, selectedDuringLoad = false;
 if (embedded) {
   window.addEventListener('message', event => {
     if (event.source !== window.parent || event.origin !== location.origin || event.data?.type !== 'digitx-story-visibility') return;
@@ -83,7 +83,15 @@ function play() {
   playing = true; lastTimestamp = null; cancelAnimationFrame(raf); updateControls();
   raf = requestAnimationFrame(tick);
 }
-function seek(value) { if (embedded) embedStarted = true; pause(); time = Math.max(0, Math.min(duration, value)); effectsTime = time; render(); updateControls(); }
+function seek(value) {
+  if (!ready) selectedDuringLoad = true;
+  if (embedded) embedStarted = true;
+  pause();
+  time = Math.max(0, Math.min(duration, value));
+  effectsTime = time;
+  render();
+  updateControls();
+}
 $('#play').addEventListener('click', () => playing ? pause() : play());
 $('#replay').addEventListener('click', () => { seek(0); play(); });
 $('#scrub').addEventListener('input', event => seek(Number(event.target.value)));
@@ -115,7 +123,8 @@ try {
   // A query parameter opens a particular still without racing an autoplay.
   const requested = Number(params.get('stage'));
   const requestedTime = Number(params.get('from'));
-  if (requested >= 1 && requested <= chapters.length) seek(chapters[requested - 1].inspect);
+  if (selectedDuringLoad) { /* The visitor already picked a chapter while the artwork loaded. */ }
+  else if (requested >= 1 && requested <= chapters.length) seek(chapters[requested - 1].inspect);
   else if (params.has('from') && Number.isFinite(requestedTime)) {
     seek(requestedTime);
     if (!reduced.matches) play();
@@ -138,7 +147,7 @@ try {
   $('#scene').setAttribute('aria-busy', 'false');
   ready = true;
   ['#play', '#replay', '#scrub'].forEach(id => { $(id).disabled = false; });
-  seek(chapters[0].inspect);
+  if (!selectedDuringLoad) seek(chapters[0].inspect);
   if (embedded) window.parent.postMessage({ type: 'digitx-story-ready', degraded: true }, location.origin);
 }
 // Inspection hook for the prototype, not a simulated research backend.
