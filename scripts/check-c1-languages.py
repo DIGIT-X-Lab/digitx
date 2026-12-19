@@ -12,6 +12,23 @@ COPY['en'] = {'hero': json.loads((ROOT / 'c1/data/home.json').read_text())['head
 assert COPY['de'].keys() == COPY['fr'].keys() == COPY['ta'].keys()
 
 
+def check_chapter_spacing(page):
+    # Compare the actual space after the last line or control. Margins on a
+    # child (for example the first team heading) can collapse across blocks.
+    gaps = page.evaluate("""() => {
+        const ids = ['research', 'tools', 'projects', 'publications', 'people', 'opportunities'];
+        return Object.fromEntries(ids.map(id => {
+            const head = document.getElementById(id).querySelector('.lead, .rtop, .project-head');
+            const bottom = Math.max(...[...head.querySelectorAll('h2, p, button')]
+                .map(el => el.getBoundingClientRect().bottom));
+            return [id, head.nextElementSibling.getBoundingClientRect().top - bottom];
+        }));
+    }""")
+    width = page.viewport_size['width']
+    expected = 24 if width <= 760 else min(78, max(36, width * .0355))
+    assert all(abs(gap - expected) < 1 for gap in gaps.values()), (width, gaps)
+
+
 def check(browser, url):
     page = browser.new_page(reduced_motion="reduce", viewport={"width": 390, "height": 844},
                             is_mobile=True, has_touch=True, device_scale_factor=2)
@@ -38,11 +55,13 @@ def check(browser, url):
         for width, height in [(320,568), (375,667), (430,932), (390,844)]:
             page.set_viewport_size({'width':width, 'height':height})
             page.evaluate("document.fonts.ready")
+            check_chapter_spacing(page)
             expect(query('.staff')).to_be_in_viewport(ratio=.97)
             assert page.evaluate('document.body.scrollWidth <= innerWidth+1')
             expect(query('.profile-card')).to_have_count(10)
         for width in (768, 1440):
             page.set_viewport_size({'width':width, 'height':900})
+            check_chapter_spacing(page)
             expect(query('.catalog.stacked')).to_have_count(1)
             if language != 'en':
                 tops = query('.project-caption p').evaluate_all(

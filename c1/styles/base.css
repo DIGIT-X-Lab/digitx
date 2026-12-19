@@ -14,6 +14,7 @@
   --sky: #a6c4fc;
   --edge: clamp(22px, 3.8vw, 110px);
   --gap: clamp(16px, 1.8vw, 44px);
+  --chapter-gap: clamp(36px, 3.55vw, 78px);
   --space: clamp(72px, 8.2vw, 168px);
   --head: clamp(75px, 7vw, 138px);
   --line: color-mix(in srgb, currentColor 28%, transparent);
@@ -582,12 +583,17 @@ header [aria-current] {
   padding-block: var(--space);
   position: relative;
 }
+/* Measure from the entire heading group, including playback controls. */
+.lead,
+.project-head,
+.rtop {
+  margin-bottom: var(--chapter-gap);
+}
 .lead {
   display: flex;
   gap: 3vw;
   justify-content: space-between;
   align-items: flex-end;
-  margin-bottom: clamp(38px, 5.5vw, 110px);
 }
 .lead > p {
   font-size: var(--text);
@@ -598,9 +604,6 @@ header [aria-current] {
 }
 #research {
   padding-bottom: calc(var(--space) * 0.82);
-}
-#research .lead {
-  margin-bottom: 2.4vw;
 }
 .vision {
   position: relative;
@@ -765,12 +768,6 @@ header [aria-current] {
 #projects .lead h2 {
   font-size: min(var(--display), 6.8vw);
 }
-#projects .lead {
-  margin-bottom: clamp(18px, 2.2vw, 44px);
-}
-#projects .project-head .transport {
-  margin: 0 0 0.6em auto;
-}
 #project-cards {
   scroll-margin-top: calc(var(--head) + var(--news-depth));
 }
@@ -928,6 +925,9 @@ footer,
 }
 .empty {
   padding: 3vw 0;
+}
+.lead + .group > h3 {
+  margin-top: 0;
 }
 .group + .group {
   margin-top: 4.5vw;
@@ -1476,6 +1476,7 @@ html.locked {
     --edge: 5.05vw;
     --head: 73px;
     --gap: 16px;
+    --chapter-gap: 24px;
     --display: min(15.3vw, 82px);
     --large: clamp(40px, 11vw, 68px);
     --heading: clamp(28px, 7.3vw, 46px);
@@ -1651,16 +1652,12 @@ html.locked {
   }
   .lead {
     display: block;
-    margin-bottom: 32px;
   }
   .lead > p {
     width: auto;
     margin-top: 1.14em;
     max-width: 43ch;
     padding: 0;
-  }
-  #research .lead {
-    margin-bottom: 28px;
   }
   .vision {
     display: flex;

@@ -4,13 +4,11 @@
     39%,
     max(333px, calc((100svh - var(--head) - var(--gap) - 72px) * 0.8))
   );
-  --chapter-gap: clamp(36px, 3.55vw, 78px);
   --catalogue-gap: clamp(28px, 3.8vw, 82px);
 }
 @media (min-width: 761px) {
   :is(#publications, #people, #tools) .lead {
     align-items: center;
-    margin-bottom: var(--chapter-gap);
   }
   #tools > :is(.lead, .catalog) {
     display: grid;
@@ -44,17 +42,12 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--gap);
-    margin-bottom: calc(0.7 * var(--chapter-gap));
   }
   #people .lead > p {
     grid-column: 2 / -1;
     max-width: none;
   }
-  #people .lead + .group h3 {
-    margin-top: 0;
-  }
   #projects .project-head {
-    padding-bottom: calc(var(--chapter-gap) * 0.68);
     row-gap: 0.28em;
   }
   #projects .lead {
@@ -160,17 +153,11 @@
   :is(#tools, #people, #publications, #projects) .lead > p {
     margin-top: 0.92em;
   }
-  :is(#tools, #people, #publications) .lead {
-    margin-bottom: 24px;
-  }
   #tools .filters + .tool-group > h3 {
     margin-top: 19px;
   }
   #projects .lead {
     margin-bottom: 4px;
-  }
-  #projects .project-head .transport {
-    margin: 0 0 15px 0;
   }
   .resource-options {
     margin-bottom: 0;
@@ -383,7 +370,7 @@
   height: 1em;
 }
 #collaborate > h3 {
-  margin-top: var(--chapter-gap);
+  margin-top: max(36px, var(--chapter-gap));
 }
 
 /* Leave the full portrait in view when landing directly on the last group. */
