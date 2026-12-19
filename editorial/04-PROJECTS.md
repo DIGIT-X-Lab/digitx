@@ -34,8 +34,10 @@
 
 **Software:** GALAH. Project-to-tool relationship confirmed by the PI on 27 October 2026.
 
-**Status, dates and approved contribution wording:** **VERIFY**. Do not imply an outcome or formal adoption has already occurred.
+**Starts:** January 2027. Confirmed on 19 December 2026.
+**Status:** Funded, upcoming.
+**End date and approved contribution wording:** **VERIFY**. Do not imply an outcome or formal adoption has already occurred.
 
 **Project field labels:** Funding · Partners · Starts · Period · Status · Research objective · Software · Public outputs.
 
-**Policy:** No Vienna-era grants. No unsubmitted grants or proposals. Show funded projects with confirmed current or upcoming status; KEPLER is confirmed to start in January 2027. If details cannot be substantiated, omit the unverified field rather than guessing.
+**Policy:** No Vienna-era grants. No unsubmitted grants or proposals. Show funded projects with confirmed current or upcoming status; KEPLER and BREZN are confirmed to start in January 2027. If details cannot be substantiated, omit the unverified field rather than guessing.

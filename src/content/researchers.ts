@@ -219,7 +219,7 @@ export const researchers: Researcher[] = teamMembers.map(member => ({
     { platform: "email" as const, label: "Email", href: member.email ? `mailto:${member.email}` : undefined },
   ].filter((profile): profile is Researcher["profiles"][number] => Boolean(profile.href)),
   responses: authoredResponses[member.id] ?? [],
-  ...(member.id === "lalith-shiyam-sundar" ? { story: { text: peoplePage.pi.storyDraft, status: "draft" as const } } : {}),
+  ...(import.meta.env.DEV && member.id === "lalith-shiyam-sundar" ? { story: { text: peoplePage.pi.storyDraft, status: "draft" as const } } : {}),
 }));
 
 export const peopleReview = {

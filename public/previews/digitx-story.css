@@ -118,3 +118,12 @@ details p { line-height: 1.65; }
   .research-embedded .scrubber { grid-row: 2; grid-column: 1 / -1; }
   .research-embedded .time { grid-row: 1; grid-column: 3; min-width: 0; }
 }
+
+/* The C1 dialog already supplies the masthead and close control. */
+.c1-film .masthead, .c1-film .mission { display: none; }
+.c1-film main { padding: 10px 4vw; }
+.c1-film .scene { min-height: 0; }
+.c1-film .footnote { padding-bottom: 32px; }
+@media (max-width: 680px) {
+  .c1-film #scene svg text[x="56"][y="85"] { display: none; }
+}

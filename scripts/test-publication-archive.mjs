@@ -41,7 +41,26 @@ const { exclude } = JSON.parse(readFileSync(new URL('../src/data/publications-cu
 const real = imported.filter(p => !Object.hasOwn(exclude, p.paperId)).map(p => ({ ...p, note: publicationNotes[p.paperId] }));
 assert(selectPublications(real, { query: 'Thomas Beyer', year: 'all', page: 1 }).items.some(p => p.paperId === 'scholar:L6iMPN4AAAAJ:u_35RYKgDlwC'));
 assert(selectPublications(real, { query: 'Sebastian Gutschmayer', year: 'all', page: 1 }).items.some(p => p.paperId === 'scholar:L6iMPN4AAAAJ:cFHS6HbyZ2cC'));
-assert(real.every(p => p.note?.summary && p.note?.groupAuthors.length && p.note?.evidenceUrl.startsWith('https://')));
+// A weekly Europe PMC import can precede its editorial summary. Require a
+// complete source record in that interval (docs/publication-updates.md).
+// All previously translated summaries still need their English source.
+for (const language of ['de', 'fr', 'ta']) {
+  const messages = JSON.parse(readFileSync(new URL('../c1/i18n/' + language + '.json', import.meta.url), 'utf8'));
+  for (const id of Object.keys(messages).filter(key => /^(epmc|scholar):/.test(key))) {
+    assert(publicationNotes[id]?.summary, 'Missing English source for ' + id);
+  }
+}
+for (const p of real) {
+  if (p.note) {
+    assert(p.note.summary && p.note.groupAuthors.length && p.note.evidenceUrl.startsWith('https://'), p.paperId);
+  } else {
+    assert.equal(p.source, 'europe-pmc');
+    assert.match(p.pubmedId, /^\d+$/);
+    assert.equal(p.paperId, 'epmc:MED:' + p.pubmedId);
+    assert.equal(p.sourceUrl, 'https://europepmc.org/article/MED/' + p.pubmedId);
+    assert(p.title && p.venue && p.year && p.authors.length && p.groupAuthors?.length, p.paperId);
+  }
+}
 console.log('Publication archive: pagination, year groups, search, filters, clamping and empty state passed.');
 
 // Real rows can wrap differently: pages must respect their measured height,

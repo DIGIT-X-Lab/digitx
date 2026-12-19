@@ -1,0 +1,404 @@
+/* Shared section spacing and the Open Source catalogue. */
+:root {
+  --card-width: min(
+    39%,
+    max(333px, calc((100svh - var(--head) - var(--gap) - 72px) * 0.8))
+  );
+  --chapter-gap: clamp(36px, 3.55vw, 78px);
+  --catalogue-gap: clamp(28px, 3.8vw, 82px);
+}
+@media (min-width: 761px) {
+  :is(#publications, #people, #tools) .lead {
+    align-items: center;
+    margin-bottom: var(--chapter-gap);
+  }
+  #tools > :is(.lead, .catalog) {
+    display: grid;
+    grid-template-columns: var(--card-width) minmax(0, 1fr);
+    column-gap: var(--catalogue-gap);
+  }
+  #tools > .lead > p {
+    width: auto;
+    padding-bottom: 0;
+    max-width: 57ch;
+    line-height: 1.41;
+    text-wrap: balance;
+  }
+  #tools .filters + .tool-group > h3 {
+    margin-top: calc(0.46 * var(--chapter-gap));
+  }
+  :is(#projects .project-head, #publications .lead) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 45.5%;
+    column-gap: var(--catalogue-gap);
+  }
+  :is(#projects, #publications, #people) .lead > p {
+    width: auto;
+    max-width: 53ch;
+    padding-bottom: 0;
+    line-height: 1.36;
+    text-wrap: balance;
+  }
+  /* Start the introduction on the same column as the second portrait. */
+  #people .lead {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    margin-bottom: calc(0.7 * var(--chapter-gap));
+  }
+  #people .lead > p {
+    grid-column: 2 / -1;
+    max-width: none;
+  }
+  #people .lead + .group h3 {
+    margin-top: 0;
+  }
+  #projects .project-head {
+    padding-bottom: calc(var(--chapter-gap) * 0.68);
+    row-gap: 0.28em;
+  }
+  #projects .lead {
+    display: contents;
+  }
+  #projects .lead h2 {
+    grid-row: 1/3;
+    align-self: start;
+  }
+  #projects .lead > p {
+    margin-top: 0.64em;
+  }
+  #projects .project-head .transport {
+    grid-column: 2;
+    justify-self: start;
+    margin: 0;
+  }
+  #tools {
+    padding-top: calc(0.76 * var(--space));
+    padding-bottom: calc(0.76 * var(--space));
+  }
+}
+#catalogue,
+#collaborate {
+  scroll-margin-top: calc(var(--head) + var(--news-depth, 0px) + 10px);
+}
+.resource-options {
+  display: flex;
+  align-items: center;
+  gap: 1.28em;
+  margin-bottom: var(--gap);
+}
+.resource-options button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: #615e57;
+  font-size: var(--sub);
+  min-height: 44px;
+  padding: 0 0 0.24em;
+  letter-spacing: -0.036em;
+}
+.resource-options button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.12em;
+  height: 0.085em;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.resource-options button:is(:hover, [aria-pressed="true"]) {
+  color: var(--ink);
+}
+.resource-options button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+.datasets .tool-group > h3 {
+  margin: 0 0 1.1em;
+  min-height: 2em;
+  display: flex;
+  align-items: center;
+}
+.datasets .tool {
+  padding-block: clamp(20px, 1.96vw, 46px);
+  grid-template-rows: auto auto auto;
+}
+.datasets .tool .source-line {
+  color: #625f58;
+  font-size: var(--meta);
+  margin-top: 0.38em;
+}
+.datasets .tool .arrow {
+  grid-row: 1/4;
+}
+.datasets .tools-list {
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 761px) {
+  .datasets .list {
+    display: flex;
+    flex-direction: column;
+  }
+  .datasets :is(.tool-group, .tools-list) {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .datasets .tool {
+    flex: 1;
+    align-content: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .resource-options button::after {
+    transition: transform 0.32s var(--ease);
+  }
+}
+@media (max-width: 760px) {
+  #tools-title {
+    font-size: min(12.55vw, 71px);
+  }
+  :is(#tools, #people, #publications, #projects) .lead > p {
+    margin-top: 0.92em;
+  }
+  :is(#tools, #people, #publications) .lead {
+    margin-bottom: 24px;
+  }
+  #tools .filters + .tool-group > h3 {
+    margin-top: 19px;
+  }
+  #projects .lead {
+    margin-bottom: 4px;
+  }
+  #projects .project-head .transport {
+    margin: 0 0 15px 0;
+  }
+  .resource-options {
+    margin-bottom: 0;
+  }
+  .resource-options:has(+ .datasets) {
+    margin-bottom: 1em;
+  }
+  .datasets .tool-group > h3 {
+    min-height: 0;
+    margin-bottom: 0.75em;
+  }
+}
+
+/* The four portrait type roles are relative to the card, including in the touch layout. */
+#tools {
+  --id-name: 13.6cqw;
+  --id-summary: clamp(16px, 4.15cqw, 26px);
+  --id-action: clamp(15px, 3.82cqw, 25px);
+  --id-meta: clamp(14px, 3.43cqw, 23px);
+}
+@media (min-width: 761px) {
+  #tools-title {
+    font-size: min(
+      6.55vw,
+      max(59px, calc((100svh - var(--head) - var(--gap) - 72px) * 0.145))
+    );
+  }
+}
+.catalog-art {
+  position: relative;
+  container-type: inline-size;
+}
+.profile-card {
+  position: sticky;
+  top: calc(var(--head) + var(--gap));
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 4/5;
+  min-height: 398px;
+  padding: 6.25cqw 6.7cqw 3.45cqw;
+  color: var(--ink);
+  background: #d9e3ce;
+  letter-spacing: -0.026em;
+}
+.profile-card:is(
+  [data-kind="galah"],
+  [data-kind="lion"],
+  [data-kind="annotatex"]
+) {
+  background: var(--rose);
+}
+.profile-card:is(
+  [data-kind="mosaicx"],
+  [data-kind="lumos"],
+  [data-kind="falcon"]
+) {
+  background: var(--sky);
+}
+.profile-card:is([data-kind="puma"], [data-kind="taipan"]) {
+  background: var(--sun);
+}
+.card-mark {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.engraving {
+  position: absolute;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+  inset: 0;
+  margin: auto;
+}
+.engraving :is(svg, img, canvas) {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: block;
+  inset: 0;
+  object-fit: contain;
+  max-width: none;
+  pointer-events: none;
+}
+.engraving canvas {
+  opacity: 0;
+  transition: opacity 0.16s ease-out;
+}
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .profile-card:is(:hover, :has(:focus-visible)) .engraving canvas[data-ready] {
+    opacity: 1;
+    transition: opacity 0.26s var(--ease) 0.07s;
+  }
+}
+.profile-card .card-copy {
+  margin: 3.35cqw 0 4cqw;
+}
+#tools .profile-card .card-copy h3 {
+  display: block;
+  font-size: var(--id-name);
+  font-weight: 555;
+  line-height: 1.02;
+  letter-spacing: -0.063em;
+  margin: 0 0 0 -0.043em;
+  min-height: 0;
+}
+.datasets .profile-card {
+  --id-name: 11.35cqw;
+}
+.profile-card[data-kind="enhance"] {
+  --id-name: 10.1cqw;
+}
+.profile-card .card-copy p {
+  margin-top: 2.1cqw;
+  text-wrap: pretty;
+  max-width: 97%;
+  font-size: var(--id-summary);
+  line-height: 1.27;
+}
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 0.54em;
+  font-size: var(--id-meta);
+  line-height: 1.24;
+  letter-spacing: -0.017em;
+}
+.card-meta span + span::before {
+  content: "·";
+  margin-right: 0.54em;
+}
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 0.6em;
+  border-top: 1px solid #12121099;
+  margin-top: 3.85cqw;
+  padding-top: 1.65cqw;
+  font-size: var(--id-action);
+  font-weight: 525;
+}
+.card-actions a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.33em;
+}
+.card-actions a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.card-actions .arrow {
+  width: 0.9em;
+  height: 0.9em;
+  stroke-width: 1.55;
+}
+#tools .tool.row::before {
+  transform: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+#tools .tool.row:is(:focus-visible, .chosen)::before {
+  opacity: 1;
+}
+#tools .catalog.stacked {
+  display: block;
+}
+#tools .stacked .profile-card {
+  position: relative;
+  top: 0;
+}
+#tools .stacked .tools-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 286px), 1fr));
+  gap: var(--gap);
+  max-width: 100%;
+  border: 0;
+}
+#tools .stacked .tool-group > h3 {
+  margin: 1.4em 0 1em;
+}
+#tools .stacked .filters {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+@media (max-height: 580px) {
+  .profile-card {
+    position: relative;
+    top: 0;
+  }
+}
+
+#tools .tool.row .invite {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  grid-row: 1/3;
+  grid-column: 2;
+  font-size: var(--meta);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.invite .arrow {
+  width: 1em;
+  height: 1em;
+}
+#collaborate > h3 {
+  margin-top: var(--chapter-gap);
+}
+
+/* Leave the full portrait in view when landing directly on the last group. */
+#tools .catalog:not(.stacked) #collaborate {
+  scroll-margin-top: max(
+    calc(var(--head) + var(--gap)),
+    calc(100svh - clamp(370px, 28vw, 604px))
+  );
+}
+
+@container (max-width: 316px) {
+  .profile-card:has(a[href^="mailto:"]) .card-meta {
+    flex-direction: column;
+  }
+  .profile-card:has(a[href^="mailto:"]) .card-meta span + span::before {
+    content: none;
+  }
+}

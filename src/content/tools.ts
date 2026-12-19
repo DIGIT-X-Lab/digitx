@@ -163,7 +163,7 @@ export const tools: Tool[] = [
     interface: "Application",
     status: "released",
     licence: "Apache-2.0",
-    licenceNote: "VERIFY: the repository's LICENSE file is Apache-2.0, but GitHub does not detect it (NOASSERTION).",
+    licenceNote: import.meta.env.DEV ? "VERIFY: the repository's LICENSE file is Apache-2.0, but GitHub does not detect it (NOASSERTION)." : undefined,
     repo: "https://github.com/DIGIT-X-Lab/ANNOTATEX",
     areas: ["computable"],
     size: "wide",

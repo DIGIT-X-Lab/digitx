@@ -6,6 +6,10 @@ Live website: [thedigitxlab.com](https://thedigitxlab.com).
 
 React, TypeScript and Vite, with shared typography and CSS in `src/site/` and Framer Motion for interactions. This is a static website; its scientific demonstrations use precomputed assets.
 
+## Website
+
+The public entry in `src/main.tsx` maps existing bookmarks and loads the multilingual [C1 application](c1/README.md). Edit the public experience in `c1/` and the shared records in `src/content/` and `src/data/`. The former homepage in `src/App.tsx` is retired. The optional offline export shares the same components.
+
 ## Development
 
 Requires Node.js 20 or later.
@@ -26,7 +30,7 @@ npm run preview
 
 The build checks typography and prepares the vendored animation assets before creating `dist/`. Vercel deploys the `main` branch to the existing live domain; feature branches receive preview deployments.
 
-Local review flags in `.env.local` are ignored by Git. For a production check in a working copy that enables those flags, set `VITE_SHOW_SLOTS`, `VITE_PEOPLE_PREVIEW`, `VITE_ENDING_PREVIEW`, `VITE_REVIEW_PROTOTYPE` and `VITE_DEVICE_PREVIEW` to `0` in the build environment. Review routes are not available in production. Only the six approved web portraits are included in the repository; source-resolution portraits remain local.
+The public site serves English, German, French and Tamil from the same build. Use `?lang=de`, `?lang=en`, `?lang=fr` or `?lang=ta` to share a language-specific URL. Only approved web portraits belong in the repository.
 
 ## Verification
 
@@ -37,7 +41,15 @@ npx tsc --noEmit -p tsconfig.node.json
 node --test scripts/test-publication-import.mjs scripts/test-publication-archive.mjs scripts/test-story-playback.mjs scripts/test-story-evidence.mjs
 ```
 
-The browser scripts in `scripts/test-hero-sequence.mjs` and `scripts/test-people-directory.mjs` document their Playwright and local-server environment variables. Publication refresh and source rules are documented in `docs/publication-updates.md`.
+With the production build served by `npm run preview`, run the browser checks from a second terminal.
+
+```sh
+npm run test:c1 -- http://localhost:4173/
+python3 scripts/check-c1-languages.py http://localhost:4173/
+python3 scripts/check-public-site.py http://localhost:4173/
+```
+
+Publication refresh and source rules are documented in `docs/publication-updates.md`.
 
 ## License
 

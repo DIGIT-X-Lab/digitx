@@ -1,0 +1,110 @@
+.quiet .transport {
+  min-width: 5.1em;
+  justify-content: flex-end;
+  font-size: var(--text);
+}
+.quiet .staff svg {
+  overflow: visible;
+}
+.quiet.lab-hero {
+  min-height: 0;
+  padding-top: clamp(28px, calc(26svh - 12vw), 4.4vw);
+}
+.quiet .staff {
+  margin-top: 0;
+  padding-top: clamp(30px, calc(30svh - 14vw), 4.6vw);
+}
+.quiet .room-actions {
+  padding-block: 1.55vw clamp(20px, calc(18svh - 8vw), 3.7vw);
+}
+@media (min-width: 941px) {
+  .quiet.lab-hero {
+    min-height: min(calc(100svh - var(--head)), 71vw);
+  }
+  .quiet.lab-hero h1 {
+    text-wrap: balance;
+  }
+  .quiet .room-actions {
+    flex: 1 0 auto;
+    padding-bottom: min(2.1vw, 3.8svh);
+  }
+}
+@media (min-width: 941px) and (min-aspect-ratio: 5/3) {
+  .quiet.lab-hero h1 {
+    font-size: min(5.2vw, 8.52svh);
+    max-width: 40ch;
+  }
+  .quiet .staff svg {
+    max-height: 40svh;
+  }
+  .quiet .room-actions {
+    padding-block: 0.8vw 1.1vw;
+  }
+}
+@media (min-width: 941px) and (max-aspect-ratio: 149/100) {
+  .quiet.lab-hero h1 {
+    font-size: 5.86vw;
+  }
+}
+/* Let the two lines use the full width of the scene. Distribute the
+   spare height above and below it instead of stretching the action row. */
+@media (min-width: 1280px) {
+  .quiet.lab-hero {
+    justify-content: center;
+  }
+  .quiet.lab-hero h1 {
+    font-size: var(--type-display);
+    max-width: none;
+  }
+  .quiet .room-actions {
+    flex-grow: 0;
+  }
+}
+@media (max-width: 940px) {
+  .quiet.lab-hero h1 {
+    font-size: clamp(34px, 6.5vw, 60px);
+    text-wrap: balance;
+  }
+  .quiet.lab-hero {
+    padding-top: 4.4vw;
+  }
+  .quiet .staff {
+    padding-top: 5vw;
+    margin-inline: 0;
+  }
+}
+@media (max-width: 640px) {
+  .quiet.lab-hero {
+    padding-top: clamp(12px, calc(12svh - 14vw), 8vw);
+    min-height: min(calc(100svh - var(--head)), 200vw);
+  }
+  .quiet.lab-hero h1 {
+    font-size: clamp(30px, min(12.55vw, 6.21svh), 64px);
+    text-wrap: balance;
+    line-height: 1.07;
+  }
+  .quiet.s1 .staff {
+    padding-top: clamp(14px, calc(13svh - 19vw), 7.6vw);
+  }
+  .quiet .room-actions {
+    padding-block: 10px max(16px, env(safe-area-inset-bottom));
+    flex: 1 0 auto;
+  }
+  .quiet .transport {
+    font-size: 15px;
+  }
+}
+@media (max-width: 640px) and (max-height: 700px) {
+  .quiet.lab-hero h1 {
+    font-size: min(11.9vw, 6.03svh);
+    line-height: 1.04;
+  }
+  .quiet.lab-hero {
+    padding-top: 4.6vw;
+  }
+}
+@media (min-width: 481px) and (max-width: 640px) {
+  .quiet.lab-hero {
+    min-height: 0;
+  }
+}

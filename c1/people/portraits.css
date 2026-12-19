@@ -1,0 +1,48 @@
+/* One 4:5 frame keeps the crop stable from the roster to the full article. */
+.member-portrait[data-member] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: none;
+  margin: 0;
+  background: var(--soft);
+}
+
+.member-portrait[data-member] img {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: var(--crop-y, 0%);
+  translate: var(--crop-x, -50%) 0;
+  width: var(--crop-size, 100%);
+  height: var(--crop-size, 100%);
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: multiply;
+  transform-origin: 50% 38%;
+}
+
+/* Keep the same shoulder line in each row. Use Lalith’s light studio
+   portrait at its full field of view, and crop the landscape originals
+   around it. Crop settings follow roster IDs when the order changes. */
+.member-portrait[data-member="hagen-lamprecht"] {
+  --crop-size: 104%;
+}
+.member-portrait[data-member="peter-benedict-schildberg"] {
+  --crop-size: 103%;
+  --crop-y: -1.5%;
+}
+.member-portrait[data-member="maissa-monsour"] {
+  --crop-size: 137%;
+  --crop-x: -46%;
+}
+.member-portrait[data-member="maximilian-tiling"] {
+  --crop-size: 121%;
+  --crop-x: -46%;
+  --crop-y: -1.5%;
+}
+.member-portrait[data-member="frederic-paul-thiele"] {
+  --crop-size: 116%;
+}

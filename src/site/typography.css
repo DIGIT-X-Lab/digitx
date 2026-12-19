@@ -54,3 +54,14 @@
   letter-spacing: var(--type-tracking-lead);
   text-wrap: pretty;
 }
+
+/* C1 language study. Use the existing mobile hero roles with bounds for
+   short screens and longer Tamil words. Leave the English composition alone. */
+@media (max-width: 640px) {
+  :root[data-multilingual] {
+    --type-localized-hero: min(var(--type-hero-focus), 6svh);
+  }
+  :root[data-multilingual]:lang(ta) {
+    --type-localized-hero: min(var(--type-hero), 10.2vw);
+  }
+}

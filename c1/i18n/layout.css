@@ -1,0 +1,210 @@
+.language-picker {
+  margin-top: auto;
+  display: flex;
+  gap: 0.5em;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding: 16px 0 0;
+  font-size: var(--meta);
+}
+.language-picker button {
+  min-height: 44px;
+  color: #5f5c55;
+}
+.language-picker button:is(:hover, [aria-pressed="true"], :focus-visible) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.32em;
+}
+.language-picker button[lang="ta"] {
+  letter-spacing: normal;
+}
+html[data-multilingual] .sm-panel ol {
+  padding-bottom: 28px;
+}
+html[data-multilingual] .sm-panel {
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+html:not(:lang(en)) :is(h1, h2, h3, .rname, .sm-panel a) {
+  hyphens: manual;
+  overflow-wrap: anywhere;
+}
+html:not(:lang(en)) .rd .rname {
+  text-wrap: balance;
+}
+html:not(:lang(en)) .rd .last {
+  display: inline;
+}
+html:lang(ta),
+[lang="ta"] .language-picker {
+  font-family: Inter, "Tamil Sangam MN", "Noto Sans Tamil", sans-serif;
+}
+html:lang(ta)
+  :is(
+    h1,
+    h2,
+    h3,
+    p,
+    .rname,
+    .sm-panel a,
+    .institution,
+    .textlink,
+    .card-meta,
+    .card-actions,
+    small,
+    .project-caption p,
+    .filters,
+    .resource-options button,
+    .language-picker,
+    .press-open,
+    .sm-toggle,
+    .sm-close
+  ) {
+  letter-spacing: normal;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+html:lang(ta) .quiet.lab-hero h1 {
+  line-height: 1.27;
+}
+html:not(:lang(en))
+  :is(.head-actions, .press, .press-open, .project, .lead > *, .rtop > *) {
+  min-width: 0;
+}
+html:not(:lang(en)) .press-open {
+  max-width: 100%;
+}
+html:not(:lang(en)) .sm-toggle {
+  flex: none;
+}
+html:not(:lang(en))
+  :is(.room-actions, .filters, .resource-options, .archive-bar, .rbar) {
+  flex-wrap: wrap;
+}
+html:not(:lang(en)) :is(.lab-hero h1, .project-caption p) {
+  text-wrap: balance;
+}
+html:not(:lang(en)) .card-mark {
+  min-height: 31cqw;
+}
+html:not(:lang(en)) .profile-card {
+  height: auto;
+}
+@media (max-width: 760px) {
+  html[data-multilingual] .sm-panel {
+    padding-inline: 6vw;
+    padding-top: max(76px, 10svh);
+  }
+  html[data-multilingual] .sm-panel a {
+    min-height: clamp(44px, 7.3svh, 64px);
+  }
+  html:not(:lang(en)) .head-actions {
+    gap: 4vw;
+  }
+  html:not(:lang(en)) .quiet .transport {
+    min-width: 0;
+  }
+  html:not(:lang(en)) .room-actions {
+    gap: 12px;
+  }
+}
+@media (max-width: 370px) {
+  html[data-multilingual] .language-picker {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .language-picker button {
+    text-align: left;
+  }
+}
+@media (max-width: 640px) {
+  html:not(:lang(en)) .quiet.lab-hero h1 {
+    font-size: var(--type-localized-hero);
+  }
+  html:not(:lang(en)) .quiet.lab-hero {
+    min-height: calc(100svh - var(--head));
+  }
+  html:not(:lang(en)) .quiet .staff {
+    margin-top: 0;
+  }
+  html:not(:lang(en)) .quiet .room-actions {
+    flex-grow: 1;
+    padding-block: 18px max(16px, env(safe-area-inset-bottom));
+  }
+  html:lang(ta) .quiet.lab-hero h1 {
+    line-height: 1.32;
+    word-break: normal;
+    text-wrap: balance;
+  }
+  @media (min-height: 750px) {
+    html:lang(ta) .quiet .staff {
+      margin-top: 5svh;
+    }
+  }
+  @media (max-height: 650px) {
+    html:not(:lang(en)) .quiet .room-actions {
+      padding-block: 6px 6px;
+    }
+  }
+}
+
+html:lang(ta) .area-text :is(p, h3, dd, dt) {
+  line-height: 1.58;
+  letter-spacing: normal;
+}
+html:lang(ta)
+  :is(
+    .project-caption,
+    .area-text,
+    .member-intro,
+    .openings,
+    .group,
+    .world,
+    .who
+  ) {
+  letter-spacing: normal;
+}
+html:lang(ta) #people .person .who span,
+html:lang(ta) .paper span {
+  letter-spacing: -0.03em;
+}
+@media (min-width: 941px) {
+  html:lang(ta) .quiet.lab-hero {
+    padding-top: 2vw;
+  }
+  html:lang(ta) .quiet .staff {
+    padding-top: 2.4vw;
+  }
+}
+
+@media (min-width: 761px) {
+  /* German needs a wider title column. Let the introduction use the rest. */
+  html:lang(de) #publications .lead {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+  html:lang(ta) #projects .project-head {
+    grid-template-columns: 58% minmax(0, 1fr);
+  }
+  html:not(:lang(en)) .project {
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+  }
+  /* Reserve the same two lines for funder and date. The descriptions
+     can then grow independently, including on WebKit grid buttons. */
+  html:not(:lang(en)) .project-caption small {
+    display: block;
+    min-height: 2lh;
+  }
+  html:not(:lang(en)) .project-start {
+    display: block;
+  }
+  html:not(:lang(en)) .project-start::before {
+    content: none;
+  }
+  html:lang(ta) #publications .lead {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+}

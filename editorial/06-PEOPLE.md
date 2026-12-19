@@ -2,7 +2,7 @@
 
 **H1:** People
 
-**Intro:** We come from different backgrounds and work on different problems, together. These are the people behind the research.
+**Intro:** We come from medicine, physics, engineering and data science. We share a curiosity about how the body works and a love of building tools to find out.
 
 **Profile field labels:** Name · Role · Expertise · Research interests · Selected work · Contact · Profiles
 
@@ -35,7 +35,7 @@
 
 **Affiliation presentation:** In each person’s profile, display the department on the first line and LMU University Hospital on the next line.
 
-**Opportunities, PI-confirmed availability (28 October 2026):** Master’s thesis projects are open. PhD positions and postdoctoral positions have no current openings. Display all three categories; link only confirmed openings to their details. Master’s thesis summary: “Medical imaging, clinical text and multimodal research.”
+**Opportunities, updated 19 December 2026:** No current openings for Master’s thesis projects, PhD positions or postdoctoral positions. Display all three categories and link only confirmed openings to their details.
 
 ## Prof. Dr. Lalith Kumar Shiyam Sundar, approved 29 October 2026
 

@@ -5,14 +5,14 @@ import { keplerEffectsMarkup } from './digitx-story-kepler.mjs';
 const ink = '#f1eeea', muted = '#a59e96', line = '#4d4741', bg = '#0b0a09';
 const coral = '#e36b63', blue = '#a9bbc9', sage = '#a5b49f';
 const reportHighlight = '#ef6257';
-const asset = name => `/illustrations/anatomy/${name}.webp`;
 const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const text = (x, y, content, size = 22, colour = ink, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${colour}" ${extra}>${esc(content)}</text>`;
 const path = (d, colour = line, extra = '') => `<path d="${d}" fill="none" stroke="${colour}" ${extra.includes('stroke-width=') ? '' : 'stroke-width="1.25"'} ${extra}/>`;
-const image = (name, x, y, w, h, extra = '') => `<image href="${asset(name)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" ${extra}/>`;
 const dot = (x, y, r = 4, colour = ink) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${colour}"/>`;
 
-export function createScene() {
+export function createScene({ keplerLabel = 'KEPLER', artwork = {} } = {}) {
+  const asset = name => artwork[name] ?? `/illustrations/anatomy/${name}.webp`;
+  const image = (name, x, y, w, h, extra = '') => `<image href="${asset(name)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" ${extra}/>`;
   const motions = [];
   const move = (id, contents, spec) => {
     motions.push({ id, ...spec });
@@ -217,7 +217,7 @@ export function createScene() {
     move('network-caption', text(935, 784, 'Images, measurements and clinical context, connected.', 21, muted, 'text-anchor="middle"'), { start: connectStart + 4, duration: .5 }));
   const dialogue = keplerAnswers.map((message, i) => message.lines.map((line, j) => move(`kepler-message-${i}-${j}`, text(1002, message.y + j * 31, line, 21, i === 2 ? blue : ink), { start: message.at + j * .17, duration: .45, from: [0, 7], settleAt: keplerAnswers[i + 1]?.at, settleOpacity: .62 })).join('')).join('');
   const chat = `<rect x="976" y="184" width="454" height="520" rx="12" fill="#100f0d" stroke="#37332e" stroke-width=".8"/>` +
-    keplerEffectsMarkup(chapters[4].start + .65) + text(1066, 237, 'KEPLER', 20) +
+    keplerEffectsMarkup(chapters[4].start + .65) + text(1066, 237, keplerLabel, 20) +
     path('M1002 279H1404', line) + text(1002, 316, 'Review the connected records.', 17, muted) +
     move('kepler-greeting', text(1002, 360, 'Hi, I’m Kepler.', 23), { start: chapters[4].start + 1.35, duration: .45, from: [0, 7] }) + dialogue;
   markup += phase(4, text(56, 85, chapters[4].title, 43) +

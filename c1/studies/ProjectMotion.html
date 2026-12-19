@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Funded projects · Motion study · DIGITX</title>
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        src: url(/fonts/inter-latin-wght-normal.woff2);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #121210;
+        background: #f8f6f0;
+        font:
+          475 clamp(16px, 1.3vw, 26px)/1.3 Inter,
+          sans-serif;
+        letter-spacing: -0.025em;
+        --edge: 3.8vw;
+      }
+      header,
+      footer,
+      .picker {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header {
+        padding: 3vw var(--edge);
+      }
+      h1,
+      h2 {
+        font-weight: 550;
+        margin: 0 0 0 -0.035em;
+        letter-spacing: -0.066em;
+        line-height: 1.04;
+      }
+      h1 {
+        font-size: clamp(44px, 6.8vw, 130px);
+      }
+      h2 {
+        font-size: clamp(38px, 5.25vw, 120px);
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      article {
+        background: var(--tone);
+        padding: 2.6vw var(--edge) 2.2vw;
+        min-width: 0;
+      }
+      article:nth-child(1) {
+        --tone: #ffca62;
+      }
+      article:nth-child(2) {
+        --tone: #ffa499;
+      }
+      article:nth-child(3) {
+        --tone: #a6c4fc;
+      }
+      .actor {
+        width: 100%;
+        overflow: visible;
+        height: min(25vw, 45svh);
+        display: block;
+        margin: 2vw 0;
+      }
+      .actor [fill="white"] {
+        fill: var(--tone);
+      }
+      .actor [stroke="white"] {
+        stroke: var(--tone);
+      }
+      button,
+      select {
+        background: none;
+        color: inherit;
+        border: 0;
+        letter-spacing: inherit;
+        font: inherit;
+        cursor: pointer;
+        padding: 0;
+        min-height: 44px;
+      }
+      select {
+        max-width: 100%;
+        min-width: 0;
+        text-align: center;
+        text-align-last: center;
+      }
+      button:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .picker {
+        border-top: 1px solid;
+        margin: 0;
+        padding-top: 0.7em;
+      }
+      .picker button {
+        min-width: 44px;
+        display: grid;
+        place-items: center;
+      }
+      .picker button:first-child {
+        margin-left: -10px;
+      }
+      .picker button:last-child {
+        margin-right: -10px;
+      }
+      .picker svg {
+        width: 1.4em;
+        height: auto;
+      }
+      .picker button:first-child svg {
+        transform: rotate(180deg);
+      }
+      footer {
+        margin: 1.6em var(--edge);
+        gap: 1em;
+      }
+      footer span {
+        max-width: 45ch;
+        text-wrap: balance;
+      }
+      .actions {
+        display: flex;
+        gap: 1.6em;
+        flex-shrink: 0;
+      }
+      @media (max-width: 760px) {
+        body {
+          --edge: 5vw;
+        }
+        header {
+          padding-block: 26px;
+        }
+        main {
+          grid-template-columns: 1fr;
+        }
+        article {
+          padding-block: 5vw;
+        }
+        .actor {
+          height: min(53vw, 38svh);
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Project motions</h1>
+      <button id="pause">Pause</button>
+    </header>
+    <main></main>
+    <footer>
+      <span
+        >Use the arrows to try a different movement for each character.</span
+      >
+      <div class="actions">
+        <button id="reset">Reset</button><button id="replay">Replay</button>
+      </div>
+    </footer>
+    <script type="module" src="./projectMotion.js"></script>
+  </body>
+</html>

@@ -44,7 +44,7 @@ function arc(x: number, y: number, hx: number, hy: number): string {
   return `M${x.toFixed(1)} ${y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${hx.toFixed(1)} ${hy.toFixed(1)}`;
 }
 
-export function CollabMap() {
+export function CollabMap({ keyboardZoom = false, labels }: { keyboardZoom?: boolean; labels?: { zoom: string; description: string; caption: string } }) {
   const [still, setStill] = useState(false);
   /* On small screens the svg renders at roughly half scale; strokes stay
      crisp via vector-effect, and the dots grow to compensate. */
@@ -166,12 +166,25 @@ export function CollabMap() {
   }), [hubX, hubY]);
   return <figure className="collab-map">
     <div ref={viewport} className="cm-viewport" data-zoomed={view.scale > 1 || undefined} data-live={live || undefined}
+      role={keyboardZoom ? "button" : undefined}
+      aria-label={keyboardZoom ? (labels?.zoom ?? "Zoom collaboration map centred on Munich") : undefined}
+      aria-pressed={keyboardZoom ? view.scale > 1 : undefined}
+      tabIndex={keyboardZoom ? 0 : undefined}
+      onKeyDown={keyboardZoom ? (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        const box = event.currentTarget.getBoundingClientRect();
+        const scale = 2.6;
+        setView(view.scale > 1 ? { scale: 1, x: 0, y: 0 } : clampView(scale,
+          box.width * (0.5 - scale * hubX / W),
+          box.height * (0.5 - scale * hubY / H)));
+      } : undefined}
       style={{ touchAction: view.scale > 1 ? "none" : "pan-y" }}
       onPointerDown={onPointerDown} onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd} onClick={onClick}>
     <svg viewBox={`0 0 ${W} ${H}`} role="img"
       style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
-      aria-label="World map: our collaborators, from Germany across Europe to North America, Asia and Australia, each connected to Munich.">
+      aria-label={labels?.description ?? "World map: our collaborators, from Germany across Europe to North America, Asia and Australia, each connected to Munich."}>
       <path className="cm-land" d={landPath} fillRule="evenodd" vectorEffect="non-scaling-stroke" />
       <g className="cm-lines">{nodes.map((node, index) => <path key={index} d={node.path} vectorEffect="non-scaling-stroke" />)}</g>
       <g className="cm-sites">{nodes.map((node, index) =>
@@ -189,6 +202,6 @@ export function CollabMap() {
       })}</g>}
     </svg>
     </div>
-    <figcaption>Our collaborators come from all over the world. There&rsquo;s always room for one more.</figcaption>
+    <figcaption>{labels?.caption ?? "Our collaborators come from all over the world. There’s always room for one more."}</figcaption>
   </figure>;
 }

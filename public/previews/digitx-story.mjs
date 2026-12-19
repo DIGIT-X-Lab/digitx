@@ -5,6 +5,8 @@ import { attachKeplerEffects } from './digitx-story-kepler.mjs';
 const $ = selector => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const params = new URLSearchParams(location.search);
+const inPreview = params.get('layout') === 'c1' || Boolean(window.digitxInlineArt);
+if (inPreview) document.body.classList.add('c1-film');
 const inPage = params.get('layout') === 'home';
 const embedded = params.get('embed') === '1';
 const researchEmbed = embedded && params.get('layout') === 'research';
@@ -15,7 +17,8 @@ if (inPage) {
   document.querySelectorAll('[data-page-context]').forEach(el => { el.hidden = false; });
   $('.study-label').textContent = 'Homepage placement study';
 }
-const { markup, motions } = createScene();
+const keplerLabel = inPreview ? 'Kepler' : 'KEPLER';
+const { markup, motions } = createScene({ keplerLabel, artwork: window.digitxInlineArt });
 $('#scene').innerHTML = markup;
 // Align the slide with the website gutters while retaining each scene's
 // original heading and its place in the animation timeline.
@@ -40,7 +43,7 @@ $('#scrub').max = String(duration);
 function updateControls() {
   $('#play-label').textContent = playing ? 'Pause' : time >= duration ? 'Resume motion' : 'Play';
   $('#play-icon').setAttribute('d', playing ? 'M4 3H6V13H4ZM10 3H12V13H10Z' : 'M4 2L13 8L4 14Z');
-  $('#play').setAttribute('aria-label', playing ? 'Pause animation' : time >= duration ? 'Resume KEPLER animation' : 'Play animation');
+  $('#play').setAttribute('aria-label', playing ? 'Pause animation' : time >= duration ? `Resume ${keplerLabel} animation` : 'Play animation');
 }
 function render() {
   for (const item of animated) {

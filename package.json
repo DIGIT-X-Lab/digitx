@@ -14,7 +14,11 @@
     "preview": "vite preview",
     "fetch-pubs": "node scripts/fetch-publications.mjs",
     "fetch-news": "node scripts/fetch-news.mjs",
-    "build:lumos-workflow": "node scripts/build-lumos-workflow.mjs"
+    "build:lumos-workflow": "node scripts/build-lumos-workflow.mjs",
+    "dev:c1": "vite --config vite.c1.config.ts",
+    "build:c1": "vite build --config vite.c1.config.ts",
+    "export:c1": "npm run build:c1 && node scripts/export-c1.mjs",
+    "test:c1": "python3 scripts/check-c1.py"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

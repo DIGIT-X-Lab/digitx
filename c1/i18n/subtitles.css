@@ -1,0 +1,48 @@
+.c1-film #scene svg text[x="56"][y="85"] {
+  display: none;
+}
+.c1-film .mobile-caption {
+  display: block;
+  margin: 0 3.8% 12px;
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+#mobile-title {
+  margin: 0 0 0.25em;
+  font-weight: 550;
+}
+#mobile-description {
+  margin: 0;
+  color: #d4d0ca;
+}
+.c1-film .chapter {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.c1-film .playback {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+@media (min-width: 801px) {
+  .c1-film .scene {
+    max-height: calc(100svh - 314px);
+  }
+}
+@media (max-width: 600px) {
+  .c1-film .scrubber {
+    order: -1;
+    flex: 0 0 100%;
+    min-height: 44px;
+  }
+  .c1-film .time {
+    margin-left: auto;
+  }
+  .c1-film .chapters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .c1-film .chapter {
+    padding: 8px 0;
+    min-height: 44px;
+  }
+}

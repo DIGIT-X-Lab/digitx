@@ -7,7 +7,7 @@ import { affiliations } from "@/data/affiliations";
 
 export const peoplePage = {
   title: "People",
-  intro: "We come from different backgrounds and work on different problems, together. These are the people behind the research.",
+  intro: "We come from medicine, physics, engineering and data science. We share a curiosity about how the body works and a love of building tools to find out.",
   fields: {
     role: "Role",
     background: "Expertise",
@@ -41,8 +41,8 @@ export const peoplePage = {
     title: "Professor of Digital Transformation in Radiology",
     affiliation: affiliations.radiology,
     /** Draft for PI approval. Development only until approved. */
-    storyDraft:
-      "Working with quantitative PET and total-body imaging taught me that collecting a rich signal and understanding what it means are different problems. Some of the tools I developed to tackle those problems began helping other researchers with questions of their own. That experience shaped how I think about scientific software. At DIGITX, we are continuing that work while asking broader questions across physiology, medical data and computational research systems.",
+    storyDraft: import.meta.env.DEV ?
+      "Working with quantitative PET and total-body imaging taught me that collecting a rich signal and understanding what it means are different problems. Some of the tools I developed to tackle those problems began helping other researchers with questions of their own. That experience shaped how I think about scientific software. At DIGITX, we are continuing that work while asking broader questions across physiology, medical data and computational research systems." : "",
   },
   opportunities: {
     title: "Opportunities",
@@ -54,9 +54,9 @@ export const peoplePage = {
       { id: "postdoc", title: "Postdoctoral positions" },
     ] as const,
   },
-  slots: {
+  slots: import.meta.env.DEV ? {
     portrait: "Authentic portrait, supplied and approved by the researcher.",
     answers: "Researcher-authored answers to the four prompts. Each person may omit or modify prompts.",
     story: "PI story: draft for PI approval. Hidden in production until approved.",
-  },
+  } : undefined,
 };

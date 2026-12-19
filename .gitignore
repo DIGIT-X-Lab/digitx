@@ -50,3 +50,7 @@ design-previews/
 
 # TypeScript incremental build caches
 *.tsbuildinfo
+
+# Local C1 preview outputs
+/dist-c1/
+/Preview.html
