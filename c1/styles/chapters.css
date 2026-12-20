@@ -1,3 +1,20 @@
+/* Keep per-frame values local to the moving surface and its edges. */
+@property --lag {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --shade {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --edge-opacity {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
 /* Keep the paper edge inside the receiving section's stacking context. */
 @media (prefers-reduced-motion: no-preference) {
   #home > main > section[id] {
@@ -10,7 +27,11 @@
     overflow: clip;
   }
   .recede > :not(.reading-area) {
+    --lag: inherit;
     translate: 0 var(--lag);
+  }
+  .recede > .overview {
+    will-change: transform;
   }
   .recede:not(:has(:focus-visible))::after,
   .arrive::before,
@@ -20,12 +41,14 @@
     pointer-events: none;
   }
   .recede:not(:has(:focus-visible))::after {
+    --shade: inherit;
     inset: 0;
     z-index: 3;
     background: var(--ink);
     opacity: var(--shade);
   }
   .arrive::before {
+    --edge-opacity: inherit;
     inset: auto 0 100%;
     height: clamp(22px, 3.2vw, 55px);
     background: linear-gradient(to top, rgb(20 16 9 / 10%), transparent);

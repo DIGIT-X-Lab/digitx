@@ -34,6 +34,69 @@ def serve(target):
             server.shutdown()
 
 
+def check_hero_palette(page, mobile):
+    page.evaluate("scrollTo({top:0, behavior:'instant'})")
+    expect(page.locator("#home")).to_have_attribute("data-current", "home")
+    buttons = page.locator(".staff button")
+    expect(buttons).to_have_count(3)
+
+    def settled(colour):
+        expect(page.locator(".lab-hero")).to_have_css("background-color", colour)
+        expect(page.locator("header")).to_have_css("background-color", colour)
+        expect(page.locator(".pool")).to_have_count(0)
+
+    yellow, coral, blue = "rgb(255, 202, 98)", "rgb(255, 164, 153)", "rgb(166, 196, 252)"
+    settled(yellow)
+    if mobile:
+        buttons.first.tap()
+        # Reduced motion must not create even a short-lived reveal.
+        assert page.locator(".pool").count() == 0
+    else:
+        buttons.first.click()
+    settled(coral)
+    buttons.nth(1).press("Enter")
+    settled(blue)
+    buttons.last.click()
+    settled(yellow)
+    # Each press counts even when the previous reveal is still running.
+    buttons.first.evaluate("button => { button.click(); button.click() }")
+    settled(blue)
+    page.locator("#research").evaluate("el => el.scrollIntoView({behavior:'instant'})")
+    expect(page.locator("header")).to_have_css("background-color", "rgb(18, 18, 16)")
+
+
+def check_research_scroll(page):
+    # A stationary mouse receives pointerleave as each route scrolls past.
+    # Observe the whole crossing because a one-frame flash is gone at rest.
+    origin = page.evaluate("scrollY")
+    for mark in page.locator(".route .emblem").all():
+        bounds = mark.bounding_box()
+        page.mouse.move(bounds["x"] + bounds["width"] / 2, 365)
+        flashes = mark.evaluate("""async el => {
+            const frame = () => new Promise(requestAnimationFrame)
+            const start = scrollY
+            const lens = el.querySelector('canvas')
+            const base = el.querySelector('i')
+            let flashes = 0
+            const watch = new MutationObserver(() => {
+                if (getComputedStyle(lens).visibility === 'visible' ||
+                    getComputedStyle(base).opacity !== '1') flashes++
+            })
+            watch.observe(el, {subtree:true, attributeFilter:['style']})
+            for (const delta of [150, 320, 500, 300, 160, 0]) {
+                scrollTo({top:start + delta, behavior:'instant'})
+                await frame()
+                await frame()
+            }
+            await frame()
+            watch.disconnect()
+            return flashes
+        }""")
+        assert not flashes, "Scrolling under a stationary cursor activated the lens"
+    assert page.evaluate("scrollY") == origin
+    page.mouse.move(2, 2)
+
+
 def check_projects(page, mobile):
     if not mobile:
         edges = [page.locator("#tools " + query).first.bounding_box()["x"]
@@ -326,9 +389,13 @@ def check(browser, url, mobile):
     if mobile:
         route.tap()
     else:
+        check_research_scroll(page)
         rect = mark.bounding_box()
         page.mouse.move(rect["x"] + rect["width"]/2, rect["y"] + rect["height"]/2)
         expect(canvas).to_be_visible()
+        expect(mark).to_have_css("opacity", "1")
+        page.mouse.wheel(0, 40)
+        expect(canvas).to_be_hidden()
         route.click()
     expect(page.locator(".article-art h2")).to_have_text("Systems for autonomous discovery")
     detail = page.locator(".article-art .em2 i")
@@ -377,6 +444,7 @@ def check(browser, url, mobile):
     expect(world).to_have_attribute("aria-pressed", "true")
     world.press("Enter")
     expect(world).to_have_attribute("aria-pressed", "false")
+    check_hero_palette(page, mobile)
     assert not errors, errors
     page.close()
 

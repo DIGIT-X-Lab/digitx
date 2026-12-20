@@ -1,74 +1,36 @@
 import React, { useEffect, useRef } from "react";
-import { marks } from "./marks";
+import { grid, marks } from "./marks";
 
 const motionOK = matchMedia("(prefers-reduced-motion: no-preference)");
-// Coordinates from the original marks, with the origin at bottom left.
-const size = 12540,
-  mid = size / 2;
 const ink = "#121210";
-const plates = {};
 
 // Nested strokes are clipped per piece so adjacent chambers never bleed
 // across a cut. Build this plate once, then reveal it through a moving aperture.
-function engraving(paths, tone) {
-  const tile = document.createElement("canvas");
-  tile.width = tile.height = 1050;
-  const c = tile.getContext("2d");
-  c.scale(tile.width / size, tile.height / size);
+function engraving(canvas, id, tone) {
+  const { paths, inverted, viewBoxSize = grid } = marks[id];
+  canvas.width = canvas.height = 1050;
+  const c = canvas.getContext("2d");
+  const scale = canvas.width / viewBoxSize;
+  if (inverted) c.translate(0, canvas.height);
+  c.scale(scale, inverted ? -scale : scale);
   c.lineJoin = "round";
-  for (const { shape } of paths) {
+  for (const d of paths) {
+    const shape = new Path2D(d);
     c.save();
     c.clip(shape, "evenodd");
     c.fillStyle = ink;
     c.fill(shape, "evenodd");
     for (let depth = 12; depth >= 0; depth--) {
       c.strokeStyle = tone;
-      c.lineWidth = depth * 692 + 152;
+      c.lineWidth = ((depth * 692 + 152) * viewBoxSize) / grid;
       c.stroke(shape);
       if (!depth) break;
       c.strokeStyle = ink;
-      c.lineWidth = depth * 692;
+      c.lineWidth = (depth * 692 * viewBoxSize) / grid;
       c.stroke(shape);
     }
     c.restore();
   }
-  return tile;
-}
-// The new mark uses a 100-unit SVG viewbox, with positive y down.
-function plateShape(id, d) {
-  const shape = new Path2D(d);
-  const { viewBoxSize } = marks[id];
-  if (!viewBoxSize) return shape;
-  const scale = size / viewBoxSize;
-  const path = new Path2D();
-  path.addPath(shape, new DOMMatrix([scale, 0, 0, -scale, 0, size]));
-  return path;
-}
-function paint(canvas, id, t, x, y, tone) {
-  // Build once per mark. Pointer movement only changes the reveal.
-  const paths = (plates[id] ??= marks[id].paths.map((d) => ({
-    shape: plateShape(id, d),
-  })));
-  const c = canvas.getContext("2d");
-  const k = canvas.width / size;
-  c.clearRect(0, 0, canvas.width, canvas.height);
-  c.save();
-  c.setTransform(k, 0, 0, -k, 0, canvas.height);
-  const tile = (paths.tile ??= engraving(paths, tone));
-  c.fillStyle = tone;
-  for (const { shape } of paths) c.fill(shape, "evenodd");
-  c.beginPath();
-  c.arc(
-    mid + x * size * 0.34,
-    mid + y * size * 0.34,
-    (1 - (1 - t) ** 3) * size * 0.279,
-    0,
-    Math.PI * 2,
-  );
-  c.clip();
-  c.imageSmoothingQuality = "high";
-  c.drawImage(tile, 0, 0, size, size);
-  c.restore();
 }
 
 const clamp = (n) => Math.min(1, Math.max(-1, n));
@@ -80,7 +42,6 @@ export function Lens({ id }) {
     const canvas = element.current,
       mark = canvas.parentElement,
       route = mark.closest(".route");
-    const original = mark.querySelector("i");
     let value = 0,
       x = 0,
       y = 0,
@@ -90,27 +51,24 @@ export function Lens({ id }) {
       hover = false;
     let frame = 0,
       previous = 0,
-      tone;
+      ready = false;
     function render(t, h, v) {
       if (!t) {
-        original.style.opacity = "";
         canvas.style.visibility = "hidden";
         return;
       }
-      if (!tone) {
-        tone = getComputedStyle(mark).color;
-        const pixels = Math.ceil(
-          mark.clientWidth * Math.max(2, window.devicePixelRatio),
-        );
-        canvas.width = canvas.height = Math.min(1380, Math.max(400, pixels));
+      if (!ready) {
+        engraving(canvas, id, getComputedStyle(mark).color);
+        ready = true;
       }
-      paint(canvas, id, t, h, v, tone);
+      // Move only the aperture. The underlying silhouette never disappears.
+      const radius = (1 - (1 - t) ** 3) * 27.9;
+      canvas.style.clipPath = `circle(${radius}% at ${50 + h * 34}% ${50 - v * 34}%)`;
       canvas.style.visibility = "visible";
-      original.style.opacity = "0";
     }
     function step(now) {
       frame = 0;
-      const dt = previous ? Math.min(55, now - previous) : 0;
+      const dt = previous ? Math.max(0, Math.min(55, now - previous)) : 0;
       previous = now;
       const target = hover || focus;
       value = Math.max(0, Math.min(1, value + dt / (target ? 390 : -245)));
@@ -126,8 +84,10 @@ export function Lens({ id }) {
         frame = requestAnimationFrame(step);
     }
     function wake() {
-      if (frame || !motionOK.matches) return;
-      previous = performance.now();
+      if (frame || !motionOK.matches || (!value && !hover && !focus)) return;
+      // Use the animation clock throughout. A pointer event can happen
+      // after the current frame's timestamp but before its callback.
+      previous = 0;
       frame = requestAnimationFrame(step);
     }
     function move(e) {
@@ -147,7 +107,10 @@ export function Lens({ id }) {
         x = tx;
         y = ty;
       }
-      if (!hover) window.addEventListener("keydown", onKey);
+      if (!hover) {
+        window.addEventListener("keydown", onKey);
+        window.addEventListener("scroll", leave, { passive: true });
+      }
       hover = true;
       wake();
     }
@@ -155,7 +118,9 @@ export function Lens({ id }) {
       if (e.key === "Tab") leave();
     }
     function leave() {
+      if (!hover) return;
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", leave);
       hover = false;
       wake();
     }
@@ -167,12 +132,14 @@ export function Lens({ id }) {
       wake();
     }
     function blur() {
+      if (!focus) return;
       window.removeEventListener("pointermove", blur);
       focus = false;
       wake();
     }
     function stop() {
       window.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", leave);
       window.removeEventListener("pointermove", blur);
       cancelAnimationFrame(frame);
       frame = value = 0;

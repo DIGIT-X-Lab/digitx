@@ -5,7 +5,7 @@ const media = bundle ? JSON.parse(bundle.textContent) : null;
 
 export const publicAsset = (path) => media?.assets[path] ?? path;
 export const identity = (slug) =>
-  publicAsset("/brand/identities/" + slug + ".png");
+  publicAsset("/brand/identities/" + slug + ".webp");
 export const approachFilm = media
   ? { srcDoc: media.film }
   : { src: "/previews/digitx-story.html?layout=c1" };

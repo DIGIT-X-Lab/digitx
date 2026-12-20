@@ -3,6 +3,7 @@ import { motion as cues, smoothStep as smooth } from "../motion";
 import { Transport } from "../shared";
 import { makeSense } from "./feel";
 import { makeGlance, makeTurn, watchCursor } from "./glance";
+import { actors, bindPalette } from "./palette";
 import React, { useRef, useLayoutEffect, useState } from "react";
 import { arc, bird } from "./actors";
 import { lumosMascotPaths as hood } from "@/site/illustrations/lumos-mascot-paths";
@@ -554,6 +555,7 @@ export function Home() {
       run = !reduced.matches;
     const player = makePlayer();
     const cursor = watchCursor(el);
+    const palette = bindPalette(el, reduced);
     function paint(dt = 0, point = null) {
       el.innerHTML = player(
         t,
@@ -571,6 +573,7 @@ export function Home() {
         "viewBox",
         small.matches ? "0 -242 1440 598" : "0 0 1440 356",
       );
+      palette.place();
       paint();
     }
     function tick(now) {
@@ -611,8 +614,10 @@ export function Home() {
     reduced.addEventListener("change", pref);
     pref();
     return () => {
+      cancelAnimationFrame(raf);
       io.disconnect();
       cursor.disconnect();
+      palette.disconnect();
       small.removeEventListener("change", resize);
       reduced.removeEventListener("change", pref);
       document.removeEventListener("visibilitychange", sync);
@@ -627,13 +632,21 @@ export function Home() {
       </h1>
       <div
         className="players staff"
-        role="img"
+        role="group"
         aria-label={t(
           "Kepler reads, Galah perches on books and Lumos peeks over a laptop. On a fast scroll Kepler jumps with his book, Galah hops and Lumos ducks.",
           "mascots",
         )}
       >
         <svg ref={stage} viewBox="0 0 1440 356" aria-hidden="true" />
+        {actors.map(({ name }) => (
+          <button
+            type="button"
+            className="pour"
+            key={name}
+            aria-label={name + " · " + t("Change the background colour")}
+          />
+        ))}
       </div>
       <div className="room-actions">
         <a className="textlink research-jump" href="#research">

@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useState } from "react";
 import { reduced } from "./shared";
 import "./styles/chapters.css";
 
@@ -14,17 +14,38 @@ const smooth = (n) => {
 // Keep the chapter itself in flow. The reader, menu and browser history
 // all use the chapter's position to restore the visitor's place.
 export function useChapterMotion() {
+  const [current, setCurrent] = useState("home");
   useLayoutEffect(() => {
+    const home = document.getElementById("home");
     const header = document.querySelector("#home > header");
     const bulletin = document.getElementById("bulletin");
     const chapters = [...document.querySelectorAll("#home > main > section[id]")];
     const projects = document.getElementById("projects");
     const archive = document.getElementById("publications");
-    const incoming = chapters.slice(1);
-    let start, frame, waits;
+    let start, frame, joins, researchStart;
 
     function measure() {
       const height = Math.max(1, innerHeight - header.offsetHeight);
+      // The bulletin shifts both the header edge and the page. Store the
+      // scroll offset of each join, independent of the current translation.
+      const top = (bulletin ?? header).getBoundingClientRect().bottom;
+      const offset = scrollY - top;
+      const room = innerHeight - top;
+      const boxes = chapters.map((section) => section.getBoundingClientRect());
+      // The unnumbered hero has its own transition in useDesk.
+      researchStart = offset + boxes[0].top;
+      joins = chapters.slice(1).map((next, i) => {
+        const previous = chapters[i];
+        const gutter = parseFloat(getComputedStyle(previous).paddingBottom);
+        // Give the final labels time to clear a shallow gutter.
+        const wait = Math.max(0.12, Math.min(0.26, 0.39 - 1.45 * gutter / height));
+        return {
+          previous, next, wait,
+          end: offset + boxes[i + 1].top,
+          available: Math.min(room, boxes[i].height),
+          overview: !inDetail(previous) && !inDetail(next),
+        };
+      });
       // The archive controls remount on return and are absent on a paper link.
       const lead = archive.querySelector(".lead");
       const search = archive.querySelector(".archive-bar");
@@ -33,31 +54,22 @@ export function useChapterMotion() {
         start = Math.min(0.38, (lead.offsetTop + 0.84 * lead.offsetHeight) / height);
         archive.style.setProperty("--carry-height", reach + "px");
       }
-      // When the lower gutter is short, allow more travel before holding the
-      // previous section. This keeps the final names and actions readable.
-      waits = chapters.map((section) => {
-        const gutter = parseFloat(getComputedStyle(section).paddingBottom);
-        return Math.max(0.12, Math.min(0.26, 0.39 - 1.45 * gutter / height));
-      });
+      cancelAnimationFrame(frame);
       paint();
     }
 
     function paint() {
       frame = 0;
-      const top = (bulletin ?? header).getBoundingClientRect().bottom;
-      const room = innerHeight - top;
-      const boxes = chapters.map((section) => section.getBoundingClientRect());
-      const enabled = !reduced.matches && room > 0;
-      incoming.forEach((next, i) => {
-        const previous = chapters[i];
-        const available = Math.min(room, boxes[i].height);
-        const travel = top + available - boxes[i + 1].top;
-        const crossing = enabled && travel > 0 && travel < available;
+      const y = scrollY;
+      let active = y + 1 >= researchStart ? chapters[0].id : "home";
+      joins.forEach(({ previous, next, end, available, wait, overview }) => {
+        if (y + 1 >= end) active = next.id;
+        const travel = y + available - end;
+        const crossing = overview && !reduced.matches && travel > 0 && travel < available;
 
         if (previous === projects) {
-          const show = crossing && !inDetail(projects) && !inDetail(archive);
-          archive.classList.toggle("carry-colour", show);
-          if (!show) return;
+          archive.classList.toggle("carry-colour", crossing);
+          if (!crossing) return;
           const progress = travel / available;
           for (let k = 0; k < 3; k++) {
             const lift = smooth((progress - start - k * 0.084) / 0.365);
@@ -67,12 +79,8 @@ export function useChapterMotion() {
         }
 
         // Let the final labels clear the bottom edge before the sheet slows.
-        const distance = travel - available * waits[i];
-        const overlap =
-          crossing &&
-          distance > 0 &&
-          !inDetail(previous) &&
-          !inDetail(next);
+        const distance = travel - available * wait;
+        const overlap = crossing && distance > 0;
         previous.classList.toggle("recede", overlap);
         next.classList.toggle("arrive", overlap);
         if (!overlap) return;
@@ -82,6 +90,10 @@ export function useChapterMotion() {
         previous.style.setProperty("--shade", String(0.19 * smooth(distance / available)));
         next.style.setProperty("--edge-opacity", String(smooth(distance / (available * 0.32))));
       });
+      if (home.dataset.current !== active) {
+        home.dataset.current = active;
+        setCurrent(active);
+      }
     }
     function queue() {
       if (!frame) frame = requestAnimationFrame(paint);
@@ -91,12 +103,12 @@ export function useChapterMotion() {
       views.observe(section, { attributeFilter: ["aria-labelledby"] }),
     );
     const observer = new ResizeObserver(measure);
-    for (const el of [header, bulletin, ...chapters]) {
-      if (el) observer.observe(el);
+    for (const el of [header, bulletin, home.querySelector(".lab-hero"), ...chapters]) {
+      if (el) observer.observe(el, { box: "border-box" });
     }
     addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", measure);
-    reduced.addEventListener("change", paint);
+    reduced.addEventListener("change", measure);
     measure();
     return () => {
       cancelAnimationFrame(frame);
@@ -104,7 +116,8 @@ export function useChapterMotion() {
       observer.disconnect();
       removeEventListener("scroll", queue);
       removeEventListener("resize", measure);
-      reduced.removeEventListener("change", paint);
+      reduced.removeEventListener("change", measure);
     };
   }, []);
+  return current;
 }

@@ -28,6 +28,7 @@ Run `VITE_C1_LANGUAGES=1 npm run export:c1 -- /path/to/Multilingual.html`. Copy 
 - The project row has a shared Play or Pause control. `ProjectMascot.jsx` follows a separate clock for each project that persists across page transitions. Each portrait stops outside the viewport, when the document is hidden or when a detail panel is open. Reduced motion starts on the still illustrations.
 - `research/discovery.svg` is the split infinity mark. `research/marks.js` feeds the same paths to the hover lens, expanded view and related links. The other contours follow the existing identity artwork.
 - `resources/` contains the Open Source catalogue, dataset marks, stationary ID cards, hover contours and validation email links. Its stylesheet also aligns the chapter introductions.
+  Raster tool marks use lossless WebP copies in `public/brand/identities/`. When replacing a PNG, run `cwebp -lossless -q 100 -m 6 -exact NAME.png -o NAME.webp` in that directory. The offline export embeds the same WebP files. Research uses the vector paths in `research/`.
 - `Drawer.tsx` and `styles/menu.css` manage navigation. `assets.js` resolves hosted media or embedded assets. The story film uses its C1 layout only when requested.
 - Keep changes shared between the public entry and review. Use the export script for file previews so both builds share the same implementation.
 

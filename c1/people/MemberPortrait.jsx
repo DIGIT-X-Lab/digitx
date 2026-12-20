@@ -11,6 +11,7 @@ export function MemberPortrait({ r, expanded = false }) {
         src={publicAsset(r.portrait.light)}
         alt={expanded ? r.portrait.alt : ""}
         loading={expanded ? "eager" : "lazy"}
+        decoding="async"
       />
     </div>
   );

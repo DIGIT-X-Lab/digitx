@@ -340,7 +340,7 @@ function Bulletin() {
 }
 
 function Head() {
-  const { current } = useLab();
+  const current = useChapterMotion();
   return (
     <header className="pad">
       <LabIdentity />
@@ -365,7 +365,11 @@ function Title({ id, children, intro }) {
 }
 function Mark({ tool }) {
   const i = names.indexOf(lower(tool.name));
-  return i >= 0 ? <Mascot i={i} /> : <img src={identity(tool.slug)} alt="" />;
+  return i >= 0 ? (
+    <Mascot i={i} />
+  ) : (
+    <img src={identity(tool.slug)} alt="" loading="lazy" decoding="async" />
+  );
 }
 function ProjectPortrait({ item, playing, still, elapsed }) {
   const present = useIsPresent();
@@ -1056,7 +1060,6 @@ function Panel({ stack, close, back }) {
 export function App() {
   const { t } = useLanguage();
   useDesk();
-  useChapterMotion();
   useLayoutEffect(() => {
     if (!location.hash) return;
     const initialHash = location.hash;
@@ -1081,40 +1084,12 @@ export function App() {
       active = false;
     };
   }, []);
-  const [current, setCurrent] = useState("home"),
-    [stack, setStack] = useState([]);
+  const [stack, setStack] = useState([]);
   const open = (type, data) => setStack((s) => [...s, [type, data]]);
-  useEffect(() => {
-    const chapters = nav.map((n) => document.getElementById(n.id));
-    const masthead = document.querySelector("#home > header");
-    const bulletin = document.getElementById("bulletin");
-    let raf;
-    const update = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const depth = bulletin?.getBoundingClientRect().height ?? 0;
-        const seen = chapters.filter(
-          (c) =>
-            c.getBoundingClientRect().top - depth <=
-            masthead.offsetHeight + 1,
-        );
-        setCurrent(seen.at(-1)?.id || "home");
-      });
-    };
-    addEventListener("scroll", update, { passive: true });
-    addEventListener("resize", update);
-    update();
-    return () => {
-      removeEventListener("scroll", update);
-      removeEventListener("resize", update);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
   return (
-    <Lab.Provider value={{ open, current }}>
+    <Lab.Provider value={{ open }}>
       <div
         id="home"
-        data-current={current}
         className="version v1"
         style={{ "--feature": colours[0] }}
       >

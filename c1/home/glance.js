@@ -1,6 +1,6 @@
 import { smoothStep } from "../motion";
 
-// The illustration is transparent to clicks. Listen on the hero and sample
+// Movement over the mascot buttons bubbles to the hero. Sample
 // the most recent movement just once per frame, even on high-rate mice.
 export function watchCursor(svg) {
   const hero = svg.closest(".lab-hero");

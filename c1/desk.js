@@ -23,7 +23,9 @@ export function useDesk() {
     }
     function measure() {
       const box = room.getBoundingClientRect();
-      space = Math.max(1, box.bottom - bar.getBoundingClientRect().top);
+      // The visible bar may already have moved when the viewport changes.
+      // Measure its untransformed position so reversing a scroll remains smooth.
+      space = Math.max(1, room.offsetHeight - bar.offsetTop);
       const news = document.getElementById("bulletin").getBoundingClientRect().height;
       delay = Math.max(0, box.bottom + scrollY - news - innerHeight);
       previous = null;
@@ -37,8 +39,8 @@ export function useDesk() {
         frame = requestAnimationFrame(paint);
     }
     const observer = new ResizeObserver(measure);
-    observer.observe(room);
-    observer.observe(bar);
+    observer.observe(room, { box: "border-box" });
+    observer.observe(bar, { box: "border-box" });
     measure();
     addEventListener("scroll", sync, { passive: true });
     addEventListener("resize", measure);

@@ -68,6 +68,16 @@ export function CollabMap({ keyboardZoom = false, labels }: { keyboardZoom?: boo
      resets; pinch works on touch. No wheel capture, so the page keeps
      scrolling normally past the figure. */
   const viewport = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const svg = viewport.current?.querySelector("svg");
+    if (!svg || still) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) svg.unpauseAnimations();
+      else svg.pauseAnimations();
+    }, { rootMargin: "100px" });
+    observer.observe(svg);
+    return () => observer.disconnect();
+  }, [still]);
   const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
   const [live, setLive] = useState(false);
   const pointers = useRef(new Map<number, { x: number; y: number }>());

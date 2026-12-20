@@ -33,11 +33,7 @@ function addFiles(directory, accept) {
     assets["/" + file] = inline(file);
   }
 }
-addFiles(
-  "brand/identities",
-  (name) =>
-    name.endsWith(".png") && !["discovery.png", "galah.png"].includes(name),
-);
+addFiles("brand/identities", (name) => name.endsWith(".webp"));
 addFiles("portraits", (name) => name.endsWith("-web-light.jpg"));
 
 // Keep the film isolated inside the same iframe used by the hosted page.

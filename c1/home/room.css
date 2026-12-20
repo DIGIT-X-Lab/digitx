@@ -6,6 +6,37 @@
 .quiet .staff svg {
   overflow: visible;
 }
+.v1[data-current="home"] > header,
+.quiet.lab-hero {
+  background-color: var(--room-ink, var(--sun));
+}
+.v1[data-current="home"] header[data-pouring] :is(.head-actions, .press) {
+  background-color: transparent;
+}
+.quiet .pool,
+header .pool {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.v1:not([data-current="home"]) > header .pool {
+  display: none;
+}
+header .pool > span {
+  position: absolute;
+  inset: 0 0 auto;
+}
+.quiet .staff .pour {
+  position: absolute;
+  pointer-events: auto;
+}
+.quiet .staff .pour:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 20%;
+}
 .quiet.lab-hero {
   min-height: 0;
   padding-top: clamp(28px, calc(26svh - 12vw), 4.4vw);

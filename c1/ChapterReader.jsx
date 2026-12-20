@@ -21,8 +21,20 @@ export function markTransition() {
 }
 
 function subscribe(listener) {
+  // Going back across language URLs can fire popstate without hashchange.
+  // Let pinOrigin and the browser restore the scroll position first.
+  let frame;
+  function onHistory() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(listener);
+  }
+  window.addEventListener("popstate", onHistory);
   window.addEventListener("hashchange", listener);
-  return () => window.removeEventListener("hashchange", listener);
+  return () => {
+    cancelAnimationFrame(frame);
+    window.removeEventListener("popstate", onHistory);
+    window.removeEventListener("hashchange", listener);
+  };
 }
 const currentHash = () => location.hash;
 function chapterY(root) {
