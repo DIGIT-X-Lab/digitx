@@ -24,7 +24,7 @@ function reveal(el, colour, x, y, radius, height) {
   return { node, paint, animation };
 }
 
-export function bindPalette(svg, reduced) {
+export function bindPalette(svg, reduced, press) {
   const staff = svg.parentElement;
   const buttons = staff.querySelectorAll(".pour");
   const hero = staff.closest(".lab-hero");
@@ -85,9 +85,12 @@ export function bindPalette(svg, reduced) {
     pending.push(wave);
     if (reduced.matches || !hero.animate) return settle(wave);
 
-    const button = event.currentTarget.getBoundingClientRect();
-    const x = event.detail ? event.clientX : button.left + button.width / 2;
-    const y = event.detail ? event.clientY : button.top + button.height / 2;
+    const actor = actors[Array.from(buttons).indexOf(event.currentTarget)];
+    const origin = press(actor.name);
+    // The paused scene still accepts both mouse and keyboard colour changes.
+    const rect = !origin && !event.detail && event.currentTarget.getBoundingClientRect();
+    const x = origin?.x ?? (rect ? rect.left + rect.width / 2 : event.clientX);
+    const y = origin?.y ?? (rect ? rect.top + rect.height / 2 : event.clientY);
     const desk = hero.getBoundingClientRect();
     const bar = header.getBoundingClientRect();
     const height = Math.ceil(desk.bottom + scrollY);

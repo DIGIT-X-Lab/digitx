@@ -33,6 +33,29 @@ function blend(pose, target, amount) {
   for (const key in target)
     pose[key] = mix(pose[key] ?? 0, target[key], amount);
 }
+// The colour starts at a point in the current pose, even as the desk moves.
+// Only an active gesture needs a clock. Leave the idle loop running underneath.
+function makeGesture() {
+  let start = -Infinity;
+  return {
+    press(svg) {
+      const matrix = svg.getScreenCTM();
+      if (!matrix) return null;
+      start = performance.now();
+      return new DOMPoint(this.x, this.y).matrixTransform(matrix);
+    },
+    sample(x, y, now) {
+      this.x = x;
+      this.y = y;
+      const age = (now - start) / 1000;
+      return age < 0.54 ? motion(age) : null;
+    },
+    clear() {
+      start = -Infinity;
+    },
+  };
+}
+
 // Kepler keeps his place in the book through the jump, then lowers it to stare.
 function reader(t, small, response) {
   const { age, strength, side, attention, look } = response;
@@ -145,8 +168,21 @@ function reader(t, small, response) {
     side * (-5 * startled + 4 * impact + 2 * stare),
     interrupted,
   );
+  const centre = small ? 205 : 296;
+  const tap = response.gestures.Kepler.sample(centre, small ? 249 : 270, response.now);
+  if (tap) {
+    const liftBook = tap.peak(0, 0.057, 0.125);
+    const knock = tap.peak(0.056, 0.135, 0.3);
+    const rebound = tap.peak(0.135, 0.27, 0.49);
+    pose.raise += liftBook * 10 - knock * 13 + rebound * 5;
+    pose.face.sink += knock * 6 - rebound * 3;
+    pose.angle += liftBook * 4 - knock * 5 + rebound * 2;
+    pose.face.hy += knock * 9 - rebound * 7;
+    pose.face.tilt += 6 * knock - 3 * rebound;
+    pose.face.joy = tap.hold(0.085, 0.18, 0.365, 0.54);
+  }
   return group(
-    at(small ? 205 : 296, 356, small ? 1.21 : 0.94) + " translate(0 -340)",
+    at(centre, 356, small ? 1.21 : 0.94) + " translate(0 -340)",
     arc.frame("study", pose),
   );
 }
@@ -323,12 +359,29 @@ function perch(t, small, response) {
     beat.hold(0.085, 0.21, 1.51, 1.82) * (strength > 0.64 ? 1 : 0),
   );
   const rise = hop * strength;
+  const centre = small ? 673 : 699;
+  const scale = small ? 0.405 : 0.296;
+  const tap = response.gestures.Galah.sample(
+    centre + scale * (head.yaw > 0.5 ? 342 : 38),
+    small ? -45 : 130,
+    response.now,
+  );
+  if (tap) {
+    const wind = tap.peak(0, 0.044, 0.112);
+    const peck = tap.peak(0.04, 0.129, 0.288);
+    const release = tap.peak(0.14, 0.28, 0.53);
+    head.angle += 8 * wind + 9 * release;
+    head.dy -= 12 * wind + 13 * release;
+    blend(head, { angle: -29, dx: -23, dy: 54, close: 1, crest: 7 }, peck);
+    head.crest += release * 23;
+    head.wing += 3 * release;
+  }
   const face = bird.perch(head);
   return group(
     at(
-      (small ? 673 : 699) + side * 10 * rise,
+      centre + side * 10 * rise,
       (small ? 153 : 275) - (small ? 62 : 49) * rise,
-      small ? 0.405 : 0.296,
+      scale,
     ) +
       turn(-5 * rise * side, 0, -395) +
       " translate(-608 -979.5)",
@@ -452,6 +505,18 @@ function analyst(t, small, response) {
   pitch = mix(pitch, 5 * cursor.tilt + wave(3, 0.24), cursor.head * (1 - jump));
   dx = mix(dx, 76 * cursor.x, cursor.eyes * (1 - jump));
   dy = mix(dy, 46 * cursor.y, cursor.eyes * (1 - jump));
+  const tap = response.gestures.Lumos.sample(
+    x + scale * (dx - 120),
+    z + scale * (dy - 272),
+    response.now,
+  );
+  const wink = tap ? tap.hold(0.015, 0.102, 0.244, 0.367) : 0;
+  if (tap) {
+    const tilt = tap.peak(0, 0.137, 0.46);
+    pitch -= 10 * tilt;
+    dx = mix(dx, 0, tilt);
+    dy -= 18 * tilt;
+  }
   const shut = mix(
     max(
       blink(1.63, 3.81, 6.98, 9.21, 12.84, 13.12),
@@ -466,7 +531,9 @@ function analyst(t, small, response) {
   );
   const round = jump * (flinch + 0.78 * peekEyes);
   const sx = 1 + 0.64 * round;
-  const sy = (1 - 0.94 * shut) * (1 - 0.18 * round);
+  // Hold the opposite eye open if the wink lands during a normal blink.
+  const blinkAmount = tap ? shut * (1 - tap.hold(0, 0.04, 0.32, 0.49)) : shut;
+  const sy = (1 - 0.94 * blinkAmount) * (1 - 0.18 * round);
   const eye = group(
     "translate(" +
       dx +
@@ -476,7 +543,7 @@ function analyst(t, small, response) {
       sy +
       ") translate(0 -632)",
     group(
-      "translate(370 0) scale(" + sx + " 1) translate(-370 0)",
+      `translate(370 632) scale(${sx + 0.14 * wink} ${1 - 0.91 * wink}) translate(-370 -632)`,
       solid(hood[1]),
     ) +
       group(
@@ -514,7 +581,7 @@ function scene(t, small, response) {
 
 // The reader's page and the bird's turn belong to their idle clock.
 // Keep gesture timing in real seconds so a flinch can finish while that clock rests.
-function makePlayer() {
+function makePlayer(gestures) {
   const sense = makeSense();
   const turn = makeTurn();
   const glances = {
@@ -532,6 +599,8 @@ function makePlayer() {
     idle += Math.min(0.065, dt) * (1 - freeze);
     return scene(idle, small, {
       ...response,
+      gestures,
+      now: performance.now(),
       near: (name, cx, cy) => glances[name](freeze ? null : point, dt, cx, cy),
       turn: (yaw, glance) => turn(yaw, glance, dt),
     });
@@ -553,9 +622,12 @@ export function Home() {
       raf,
       inFrame = false,
       run = !reduced.matches;
-    const player = makePlayer();
+    const gestures = Object.fromEntries(actors.map(({ name }) => [name, makeGesture()]));
+    const player = makePlayer(gestures);
     const cursor = watchCursor(el);
-    const palette = bindPalette(el, reduced);
+    const palette = bindPalette(el, reduced, (name) =>
+      run && inFrame ? gestures[name].press(el) : null,
+    );
     function paint(dt = 0, point = null) {
       el.innerHTML = player(
         t,
@@ -594,6 +666,7 @@ export function Home() {
     }
     function pref() {
       t = 0;
+      for (const gesture of Object.values(gestures)) gesture.clear();
       run = !reduced.matches;
       setPlaying(run);
       resize();
