@@ -45,6 +45,7 @@ export function ChapterReader({
   title,
   tone,
   artwork,
+  titleActions,
   children,
 }) {
   const { t, language } = useLanguage();
@@ -125,7 +126,10 @@ export function ChapterReader({
         e.preventDefault();
         show(-1);
       }
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      if (
+        items.length > 1 &&
+        (e.key === "ArrowRight" || e.key === "ArrowLeft")
+      ) {
         e.preventDefault();
         show(
           (picked + (e.key === "ArrowRight" ? 1 : items.length - 1)) %
@@ -136,11 +140,15 @@ export function ChapterReader({
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [open, picked]);
+  // An illustration can travel between layouts. For text-only pages, clear
+  // the old lines first so they never compete with the newly wrapped title.
+  const fade = reduced.matches ? 0 : 0.22;
+  const stagger = !artwork && !reduced.matches;
   const transition = {
     initial: { opacity: 0 },
     animate: { opacity: 1 },
-    exit: { opacity: 0 },
-    transition: { duration: reduced.matches ? 0 : 0.22 },
+    exit: { opacity: 0, transition: { duration: stagger ? 0.14 : fade } },
+    transition: { duration: fade, delay: stagger ? 0.12 : 0 },
   };
   return (
     <MotionConfig reducedMotion="user">
@@ -172,32 +180,35 @@ export function ChapterReader({
                     >
                       <Arrow dir="left" /> {t(backLabel)}
                     </button>
-                    <div>
-                      <button
-                        aria-label={t("Previous " + itemLabel)}
-                        onClick={() =>
-                          show((picked + items.length - 1) % items.length)
-                        }
-                      >
-                        <Arrow dir="left" />
-                      </button>
-                      <span>
-                        {number(picked + 1)} / {number(items.length)}
-                      </span>
-                      <button
-                        aria-label={t("Next " + itemLabel)}
-                        onClick={() => show((picked + 1) % items.length)}
-                      >
-                        <Arrow dir="right" />
-                      </button>
-                    </div>
+                    {items.length > 1 && (
+                      <div>
+                        <button
+                          aria-label={t("Previous " + itemLabel)}
+                          onClick={() =>
+                            show((picked + items.length - 1) % items.length)
+                          }
+                        >
+                          <Arrow dir="left" />
+                        </button>
+                        <span>
+                          {number(picked + 1)} / {number(items.length)}
+                        </span>
+                        <button
+                          aria-label={t("Next " + itemLabel)}
+                          onClick={() => show((picked + 1) % items.length)}
+                        >
+                          <Arrow dir="right" />
+                        </button>
+                      </div>
+                    )}
                   </div>
                   <article key={picked} className="article-grid">
-                    <div className="article-art">
+                    <div className={artwork ? "article-art" : "article-art appear"}>
                       <h2 aria-live="polite" id={id + "-detail-title"}>
                         {title(items[picked])}
                       </h2>
-                      {artwork(items[picked], picked)}
+                      {artwork?.(items[picked], picked)}
+                      {titleActions?.(items[picked])}
                     </div>
                     <div className="area-text appear">
                       {children(items[picked])}

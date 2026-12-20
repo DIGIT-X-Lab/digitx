@@ -902,6 +902,50 @@ footer,
 .search input::placeholder {
   color: #625e59;
 }
+#publications {
+  padding-top: 0;
+}
+#publications .overview {
+  padding-top: var(--space);
+}
+#publications .reading-area {
+  min-height: calc(100svh - var(--head) - var(--space));
+}
+#publications .article-grid {
+  grid-template-columns: 1.1fr 1fr;
+}
+#publications .article-art {
+  display: block;
+  min-width: 0;
+}
+#publications .article-art h2 {
+  font-size: var(--heading);
+  line-height: 1.08;
+  letter-spacing: -0.049em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+#publications .links {
+  margin-top: 1.25em;
+}
+#publications .area-text {
+  min-width: 0;
+}
+#publications .area-text dl:first-child {
+  margin-top: 0;
+}
+#publications .authors {
+  font-size: var(--text);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #publications .rbar > div {
+    margin-left: auto;
+  }
+  #publications .links {
+    margin-top: 0.6em;
+  }
+}
 .paper {
   grid-template-columns: 8fr 62fr 24fr auto;
   align-items: start;
@@ -1139,11 +1183,6 @@ html.locked {
   font-size: var(--heading);
   line-height: 1.08;
 }
-.panel-content h2.paper-title {
-  font-size: var(--lead);
-  line-height: 1.12;
-  letter-spacing: -0.043em;
-}
 .panel-content small {
   margin-bottom: 1em;
 }
@@ -1161,11 +1200,8 @@ html.locked {
   font-weight: 445;
   margin-bottom: 1em;
 }
-.panel-content .minor,
 :is(.panel-content, .area-text) dl {
   font-size: clamp(16px, 1.14vw, 23px);
-}
-:is(.panel-content, .area-text) dl {
   margin-block: 2em;
 }
 :is(.panel-content, .area-text) dl > div {
@@ -1190,15 +1226,6 @@ html.locked {
   padding: 1.2em;
   background: var(--soft);
   font-size: var(--meta);
-}
-.panel-content .links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25em;
-  margin: 1.25em 0;
-}
-.panel-content .links .textlink {
-  font-size: clamp(16px, 1.18vw, 26px);
 }
 .rel,
 .menu nav > * {
@@ -1959,7 +1986,7 @@ html.locked {
   margin-top: 0.65em;
   white-space: pre-line;
 }
-#people .links {
+:is(#people, #publications) .links {
   display: flex;
   flex-wrap: wrap;
   column-gap: 1.3em;

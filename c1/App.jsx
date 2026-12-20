@@ -488,121 +488,135 @@ function Projects({ covered }) {
     </ChapterReader>
   );
 }
+const papers = publications.map((p) => ({
+  ...p,
+  id: p.pubmedId || encodeURIComponent(p.paperId),
+}));
+const years = Array.from(new Set(papers.map((p) => p.year)));
+
 function Publications() {
   const { t } = useLanguage();
   const [query, search] = useState(""),
     [year, filter] = useState("all"),
     [limit, setLimit] = useState(5);
-  const matches = filterPublications(publications, { query, year }),
-    years = Array.from(new Set(publications.map((p) => p.year)));
-  const { open } = useLab();
+  const matches = filterPublications(papers, { query, year });
   return (
-    <section
+    <ChapterReader
       className="chapter pad"
       id="publications"
-      aria-labelledby="publications-title"
-    >
-      <Title
-        id="publications"
-        intro={t(publicationsPage.intro, "publications.intro")}
-      >
-        {t("Publications")}
-      </Title>
-      <div className="archive-bar">
-        <label className="search">
-          <svg
-            width="26"
-            height="26"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
+      itemLabel="publication"
+      backLabel={query || year !== "all" ? "Publications" : "All publications"}
+      items={matches}
+      title={(p) => <span lang="en">{lower(p.title)}</span>}
+      titleActions={(p) => <PaperLinks p={p} />}
+      overview={(show) => (
+        <>
+          <Title
+            id="publications"
+            intro={t(publicationsPage.intro, "publications.intro")}
           >
-            <circle cx="10" cy="10" r="7" />
-            <path d="M15 15l7 7" />
-          </svg>
-          <input
-            type="search"
-            aria-label={t("Search publications")}
-            placeholder={t("Search publications")}
-            value={query}
-            onChange={(e) => {
-              search(e.target.value);
-              setLimit(5);
-            }}
-          />
-        </label>
-        <div
-          className="filters"
-          role="group"
-          aria-label={t("Publication year")}
-        >
-          {["all", ...years].map((y) => (
-            <button
-              key={y}
-              aria-pressed={year == y}
-              onClick={() => {
-                filter(String(y));
-                setLimit(5);
-              }}
+            {t("Publications")}
+          </Title>
+          <div className="archive-bar">
+            <label className="search">
+              <svg
+                width="26"
+                height="26"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="M15 15l7 7" />
+              </svg>
+              <input
+                type="search"
+                aria-label={t("Search publications")}
+                placeholder={t("Search publications")}
+                value={query}
+                onChange={(e) => {
+                  search(e.target.value);
+                  setLimit(5);
+                }}
+              />
+            </label>
+            <div
+              className="filters"
+              role="group"
+              aria-label={t("Publication year")}
             >
-              {y === "all" ? t("All years") : y}
+              {["all", ...years].map((y) => (
+                <button
+                  key={y}
+                  aria-pressed={year == y}
+                  onClick={() => {
+                    filter(String(y));
+                    setLimit(5);
+                  }}
+                >
+                  {y === "all" ? t("All years") : y}
+                </button>
+              ))}
+            </div>
+          </div>
+          {matches.slice(0, limit).map((p, i) => (
+            <button
+              className="row paper"
+              key={p.paperId}
+              data-entry={i}
+              onClick={() => show(i)}
+            >
+              <small>{p.year}</small>
+              <span lang="en">{lower(p.title)}</span>
+              <small>{cleanVenueName(p.venue)}</small>
+              <Arrow />
             </button>
           ))}
-        </div>
-      </div>
-      {matches.slice(0, limit).map((p) => (
-        <button
-          className="row paper"
-          key={p.paperId}
-          onClick={() => open("paper", p)}
-        >
-          <small>{p.year}</small>
-          <span lang="en">{lower(p.title)}</span>
-          <small>{cleanVenueName(p.venue)}</small>
-          <Arrow />
-        </button>
-      ))}
-      {!matches.length && (
-        <p className="empty">
-          {t(publicationsPage.empty)}{" "}
-          <button
-            className="textlink"
-            onClick={() => {
-              search("");
-              filter("all");
-            }}
-          >
-            {t("Clear search")}
-          </button>
-        </p>
+          {!matches.length && (
+            <p className="empty">
+              {t(publicationsPage.empty)}{" "}
+              <button
+                className="textlink"
+                onClick={() => {
+                  search("");
+                  filter("all");
+                }}
+              >
+                {t("Clear search")}
+              </button>
+            </p>
+          )}
+          <div className="archive-end">
+            <small role="status">
+              {t("{n} of {total} publications")
+                .replace("{n}", String(Math.min(matches.length, limit)))
+                .replace("{total}", String(matches.length))}
+            </small>
+            {limit < matches.length ? (
+              <button className="textlink" onClick={() => setLimit((n) => n + 6)}>
+                {t("Show more")}
+                <span className="plus" />
+              </button>
+            ) : limit > 5 ? (
+              <button
+                className="textlink"
+                onClick={() => {
+                  setLimit(5);
+                  document.querySelector("#publications").scrollIntoView();
+                }}
+              >
+                {t("Show fewer")}
+                <Arrow dir="up" />
+              </button>
+            ) : null}
+          </div>
+        </>
       )}
-      <div className="archive-end">
-        <small role="status">
-          {t("{n} of {total} publications")
-            .replace("{n}", String(Math.min(matches.length, limit)))
-            .replace("{total}", String(matches.length))}
-        </small>
-        {limit < matches.length ? (
-          <button className="textlink" onClick={() => setLimit((n) => n + 6)}>
-            {t("Show more")}
-            <span className="plus" />
-          </button>
-        ) : limit > 5 ? (
-          <button
-            className="textlink"
-            onClick={() => {
-              setLimit(5);
-              document.querySelector("#publications").scrollIntoView();
-            }}
-          >
-            {t("Show fewer")}
-            <Arrow dir="up" />
-          </button>
-        ) : null}
-      </div>
-    </section>
+    >
+      {(p) => <PaperInfo p={p} />}
+    </ChapterReader>
   );
 }
 const team = researchers.filter((r) => r.portrait?.status === "approved");
@@ -912,35 +926,34 @@ function PersonInfo({ r }) {
     </>
   );
 }
-function PaperInfo({ p }) {
+function PaperLinks({ p }) {
   const { t } = useLanguage();
   const doi = p.note?.doi || p.doi;
   return (
+    <div className="links">
+      {doi && <Out href={"https://doi.org/" + doi}>{t("Read paper")}</Out>}
+      {p.pubmedId && (
+        <Out href={"https://pubmed.ncbi.nlm.nih.gov/" + p.pubmedId + "/"}>
+          PubMed
+        </Out>
+      )}
+    </div>
+  );
+}
+function PaperInfo({ p }) {
+  const { t } = useLanguage();
+  return (
     <>
-      <small>
-        {cleanVenueName(p.venue)} · {p.year}
-      </small>
-      <h2 className="paper-title" lang="en">
-        {lower(p.title)}
-      </h2>
       {p.note?.summary && <p>{t(lower(p.note.summary), p.paperId)}</p>}
-      <div className="links">
-        {doi && <Out href={"https://doi.org/" + doi}>{t("Read paper")}</Out>}
-        {p.pubmedId && (
-          <Out href={"https://pubmed.ncbi.nlm.nih.gov/" + p.pubmedId + "/"}>
-            PubMed
-          </Out>
-        )}
-      </div>
-      <h3>{t("Authors")}</h3>
-      <p className="minor">{(p.note?.authors || p.authors).join(", ")}</p>
       <Facts
         pairs={[
           [t("Journal"), cleanVenueName(p.venue)],
           [t("Issue year"), p.year],
-          ["DOI", doi],
+          ["DOI", p.note?.doi || p.doi],
         ]}
       />
+      <h3>{t("Authors")}</h3>
+      <p className="authors">{(p.note?.authors || p.authors).join(", ")}</p>
     </>
   );
 }
@@ -1035,7 +1048,6 @@ function Panel({ stack, close, back }) {
       </div>
       <div key={stack.length} className="panel-content appear">
         {type === "film" && <Film />}
-        {type === "paper" && <PaperInfo p={data} />}
         {type === "job" && <JobInfo j={data} />}
       </div>
     </dialog>

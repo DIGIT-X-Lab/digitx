@@ -4,7 +4,7 @@ The website and the review export share the application in this directory. Use `
 
 ## Review and export
 
-From the repository root with Node 20.19+ or 22.12+ and the locked dependencies installed with `npm ci`, run `npm run dev:c1`. Open [Home](http://127.0.0.1:5187/), [Research](http://127.0.0.1:5187/#research), [Open Source](http://127.0.0.1:5187/#tools), [Funded projects](http://127.0.0.1:5187/#projects) or [People](http://127.0.0.1:5187/#people). Changes reload while the server is running.
+From the repository root with Node 20.19+ or 22.12+ and the locked dependencies installed with `npm ci`, run `npm run dev:c1`. Open [Home](http://127.0.0.1:5187/), [Research](http://127.0.0.1:5187/#research), [Open Source](http://127.0.0.1:5187/#tools), [Funded projects](http://127.0.0.1:5187/#projects), [Publications](http://127.0.0.1:5187/#publications) or [People](http://127.0.0.1:5187/#people). Changes reload while the server is running.
 
 - `npm run build:c1` writes the review app to `dist-c1/`.
 - `npm run export:c1` builds the same app and embeds its assets and film into `Preview.html`. Pass `-- "/absolute/path/to/Preview.html"` to write the reviewer's copy directly. Re-export after changes. Keep the original studies and videos as snapshots.
@@ -23,7 +23,7 @@ Run `VITE_C1_LANGUAGES=1 npm run export:c1 -- /path/to/Multilingual.html`. Copy 
 
 - `App.jsx` composes the chapters, filters, project panels, news and detail dialogs. Shared editorial text and photography come from the parent site's content, data and public directories.
 - `home/` contains the original SVG characters and the reading room. The hero responds to scrolling. Its headline lives in `data/home.json`, independently of the Research introduction. `projectMotions.js` supplies the sequences for the cards, expanded project pages and the [motion study](http://127.0.0.1:5187/studies/ProjectMotion.html). New gestures should start and end at the same resting pose. The study lets you replay any one movement in isolation.
-- `ChapterReader.jsx` provides the full-width pages for Research, Funded projects and People. The fragment identifies the selected item, for example [BREZN](http://127.0.0.1:5187/#projects/brezn). Back and Escape restore the original card after opening it from the roster.
+- `ChapterReader.jsx` provides the full-width pages for Research, Funded projects, Publications and People. The fragment identifies the selected item, for example [BREZN](http://127.0.0.1:5187/#projects/brezn). Back and Escape return to the original entry. Paper links use the PubMed ID when available, for example [autoPET3](http://127.0.0.1:5187/#publications/43077934). The arrows follow the filtered results, including papers beyond the visible rows.
 - `people/MemberPortrait.jsx` and `people/portraits.css` share a 4:5 crop between the roster and profiles. Use the approved light images. Keep the introduction as one continuous paragraph with the same type size as the other chapter introductions.
 - The project row has a shared Play or Pause control. `ProjectMascot.jsx` follows a separate clock for each project that persists across page transitions. Each portrait stops outside the viewport, when the document is hidden or when a detail panel is open. Reduced motion starts on the still illustrations.
 - `research/discovery.svg` is the split infinity mark. `research/marks.js` feeds the same paths to the hover lens, expanded view and related links. The other contours follow the existing identity artwork.

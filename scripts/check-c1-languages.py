@@ -81,6 +81,23 @@ def check(browser, url):
         query('.panel-bar button').click()
         query('#home .word').first.click()
         page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
+    query('#publications .paper').first.click()
+    heading = query('#publications-detail-title')
+    original = heading.inner_text()
+    for language in ('de', 'fr', 'ta', 'en'):
+        switch(language)
+        expect(heading).to_have_text(original)
+        expect(heading).to_be_in_viewport()
+        for width in (320, 375, 390):
+            page.set_viewport_size({"width":width, "height":844})
+            assert query('#publications .rbar').evaluate(
+                "bar => bar.offsetHeight < 75 && bar.scrollWidth <= bar.clientWidth + 1"
+            ), (language, width)
+            assert query('#publications dt').evaluate_all(
+                "labels => labels.every(el => el.scrollWidth <= el.clientWidth + 1)"
+            ), (language, width)
+    query('#publications .rbar > button').click()
+    expect(query('#publications .paper').first).to_be_focused()
     query('#people [data-entry="3"]').click()
     title = query('#people-detail-title')
     expect(title).to_be_in_viewport()

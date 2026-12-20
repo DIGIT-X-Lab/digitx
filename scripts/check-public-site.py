@@ -63,16 +63,55 @@ def check(browser, base, mobile):
     expect(find("html")).to_have_attribute("lang", "ta")
     expect(find(".resource-options button").last).to_have_attribute("aria-pressed", "true")
     visit("/publications", "publications")
-    for paper in PAPERS:
-        if paper["paperId"] in EXCLUDED or not paper.get("pubmedId"):
-            continue
-        find("#publications input").fill(paper["title"][:45])
-        row = find(".paper").first
+    archive = find("#publications")
+    reader = archive.locator(".reading-area")
+    search = archive.locator("input")
+    papers = [p for p in PAPERS if p["paperId"] not in EXCLUDED and p.get("pubmedId")]
+    for paper in papers:
+        search.fill(paper["title"][:45])
+        row = archive.locator(".paper").first
         expect(row).to_be_visible()
         row.click()
         pmid = paper["pubmedId"]
-        expect(find('dialog a[href="https://pubmed.ncbi.nlm.nih.gov/' + pmid + '/"]')).to_have_count(1)
-        find(".panel-bar button").last.click()
+        expect(reader.locator("#publications-detail-title")).to_be_in_viewport()
+        assert urlsplit(page.url).fragment == "publications/" + pmid
+        expect(find("dialog[open]")).to_have_count(0)
+        expect(reader.locator(f'a[href="https://pubmed.ncbi.nlm.nih.gov/{pmid}/"]')).to_have_count(1)
+        if paper.get("doi"):
+            expect(reader.locator('a[href="https://doi.org/' + paper["doi"] + '" i]')).to_have_count(1)
+        expect(reader.locator(".rbar > div")).to_have_count(0)
+        reader.locator(".rbar > button").click()
+        expect(search).to_have_value(paper["title"][:45])
+        expect(row).to_be_focused()
+
+    # Paging through matching papers leaves the expanded archive intact.
+    search.fill("")
+    years = [str(p["year"]) for p in papers]
+    year = max(set(years), key=years.count)
+    archive.locator(".filters button").filter(has_text=year).click()
+    archive.locator(".archive-end button").click()
+    rows = archive.locator(".paper")
+    count = rows.count()
+    assert count > 5
+    origin = rows.nth(5)
+    origin.evaluate("el => el.scrollIntoView({block:'center', behavior:'instant'})")
+    y = page.evaluate("scrollY")
+    origin.click()
+    expect(reader.locator(".rbar > div span")).to_contain_text("06")
+    page.keyboard.press("ArrowRight")
+    expect(reader.locator(".rbar > div span")).to_contain_text("07")
+    expect(reader.locator("dd").nth(1)).to_have_text(year)
+    page.keyboard.press("Escape")
+    expect(origin).to_be_focused()
+    expect(rows).to_have_count(count)
+    assert abs(page.evaluate("scrollY") - y) <= 2
+    expect(archive.locator(".filters [aria-pressed=true]")).to_have_text(year)
+
+    pmid = papers[0]["pubmedId"]
+    visit("/?lang=en#publications/" + pmid, "publications/" + pmid)
+    expect(reader.locator("#publications-detail-title")).to_be_in_viewport()
+    reader.locator(".rbar > button").click()
+    expect(find("#publications-title")).to_be_in_viewport()
     visit("/contact", "contact")
     expect(find("footer")).to_be_in_viewport()
     assert not errors, errors

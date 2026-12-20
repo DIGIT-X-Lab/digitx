@@ -20,16 +20,19 @@ export function useChapterMotion() {
     const chapters = [...document.querySelectorAll("#home > main > section[id]")];
     const projects = document.getElementById("projects");
     const archive = document.getElementById("publications");
-    const lead = archive.querySelector(".lead");
-    const search = archive.querySelector(".archive-bar");
     const incoming = chapters.slice(1);
     let start, frame, waits;
 
     function measure() {
       const height = Math.max(1, innerHeight - header.offsetHeight);
-      const reach = (lead.offsetTop + lead.offsetHeight + search.offsetTop) / 2;
-      start = Math.min(0.38, (lead.offsetTop + 0.84 * lead.offsetHeight) / height);
-      archive.style.setProperty("--carry-height", reach + "px");
+      // The archive controls remount on return and are absent on a paper link.
+      const lead = archive.querySelector(".lead");
+      const search = archive.querySelector(".archive-bar");
+      if (lead && search && !inDetail(archive)) {
+        const reach = (lead.offsetTop + lead.offsetHeight + search.offsetTop) / 2;
+        start = Math.min(0.38, (lead.offsetTop + 0.84 * lead.offsetHeight) / height);
+        archive.style.setProperty("--carry-height", reach + "px");
+      }
       // When the lower gutter is short, allow more travel before holding the
       // previous section. This keeps the final names and actions readable.
       waits = chapters.map((section) => {
@@ -52,7 +55,7 @@ export function useChapterMotion() {
         const crossing = enabled && travel > 0 && travel < available;
 
         if (previous === projects) {
-          const show = crossing && !inDetail(projects);
+          const show = crossing && !inDetail(projects) && !inDetail(archive);
           archive.classList.toggle("carry-colour", show);
           if (!show) return;
           const progress = travel / available;
@@ -83,12 +86,12 @@ export function useChapterMotion() {
     function queue() {
       if (!frame) frame = requestAnimationFrame(paint);
     }
-    const views = new MutationObserver(queue);
+    const views = new MutationObserver(measure);
     chapters.forEach((section) =>
       views.observe(section, { attributeFilter: ["aria-labelledby"] }),
     );
     const observer = new ResizeObserver(measure);
-    for (const el of [header, bulletin, lead, ...chapters]) {
+    for (const el of [header, bulletin, ...chapters]) {
       if (el) observer.observe(el);
     }
     addEventListener("scroll", queue, { passive: true });
