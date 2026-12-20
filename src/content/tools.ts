@@ -35,7 +35,7 @@ export interface Tool {
 
 export const toolsPage = {
   title: "Tools",
-  intro: "We build tools to solve the problems we encounter in studying how the body works. Where we can, we share them as open-source software, so others can use them, adapt them and take the work further.",
+  intro: "We believe research is more valuable when others can build on it. That’s why we open-source most of our software and share the datasets behind our research.",
   filters: ["All", "Imaging", "Documents"] as const,
   dataLabels: { Imaging: "Image", Documents: "Text" } satisfies Record<DataKind, string>,
   released: "Available tools",

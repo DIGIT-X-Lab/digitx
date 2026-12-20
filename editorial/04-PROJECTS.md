@@ -2,7 +2,7 @@
 
 **H1:** Funded projects
 
-**Intro:** We pursue research problems worth solving. Through grant-funded projects, we develop and test ideas that could move the field forward.
+**Intro:** Every project starts with a question we’d love to answer. These are the ones we’ve received funding to explore.
 
 **Presentation:** Three square-edged project panels form a scroll-expanding stack on roomy desktop viewports. The complete story remains available in normal document flow on mobile, short viewports and with reduced motion. Project drawers and + controls are replaced by this treatment. Keep project names on the shared heading scale, with the start month or “In progress” as quiet metadata. ARCHE → Lumos and BREZN → GALAH are direct software links. KEPLER uses the existing flowing ivory wave; ARCHE uses the original Lumos mascot; BREZN uses an sparse ivory wireframe galah portrait with genuine transparency. These animated identities share one display area, with accessible pause controls and reduced-motion handling. They are project artwork, not research results.
 

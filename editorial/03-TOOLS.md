@@ -2,7 +2,7 @@
 
 **H1:** Tools
 
-**Intro (PI direction, 26 October 2026: tools arise from our own biological research, then are shared openly):** We build tools to solve the problems we encounter in studying how the body works. Where we can, we share them as open-source software, so others can use them, adapt them and take the work further.
+**Intro:** We believe research is more valuable when others can build on it. That’s why we open-source most of our software and share the datasets behind our research.
 
 **Filter labels:** All · Image · Text
 

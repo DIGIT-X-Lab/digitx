@@ -26,7 +26,7 @@ export interface Project {
 
 export const projectsPage = {
   title: "Funded projects",
-  intro: "We pursue research problems worth solving. Through grant-funded projects, we develop and test ideas that could move the field forward.",
+  intro: "Every project starts with a question we’d love to answer. These are the ones we’ve received funding to explore.",
 };
 
 export const projectsExperience = {

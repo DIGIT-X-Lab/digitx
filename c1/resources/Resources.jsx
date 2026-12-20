@@ -14,8 +14,6 @@ import glucoseMark from "./fdg.svg";
 import bindingMark from "./psma.svg";
 
 export const resourceName = "Open Source";
-const intro =
-  "We build tools to solve the problems we encounter in studying how the body works. Where we can, we share both our tools and datasets so others can use them, adapt them and take the work further.";
 const artwork = { enhance: coronal, fdg: glucoseMark, psma: bindingMark };
 const dataFirst =
   new URLSearchParams(location.search).get("view") === "datasets";
@@ -240,7 +238,7 @@ export function Resources({ Title, Mark }) {
   const [data, showData] = useState(dataFirst);
   return (
     <section id="tools" className="chapter pad" aria-labelledby="tools-title">
-      <Title id="tools" intro={t(intro, "tools.intro")}>
+      <Title id="tools" intro={t(toolsPage.intro, "tools.intro")}>
         {t(resourceName)}
       </Title>
       <div
