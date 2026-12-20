@@ -2,6 +2,7 @@ import { useLanguage } from "../i18n/Language";
 import { motion as cues, smoothStep as smooth } from "../motion";
 import { Transport } from "../shared";
 import { makeSense } from "./feel";
+import { makeGlance, makeTurn, watchCursor } from "./glance";
 import React, { useRef, useLayoutEffect, useState } from "react";
 import { arc, bird } from "./actors";
 import { lumosMascotPaths as hood } from "@/site/illustrations/lumos-mascot-paths";
@@ -76,6 +77,22 @@ function reader(t, small, response) {
     angle: 5 * flip - 4 * tilt + 1.1 * breath,
     raise: 5 * flip + 32 * near - 4 * inspect + 1.8 * breath,
   };
+
+  // Kepler looks over the book, keeping both hands on the same page.
+  const cursor = response.near("kepler", small ? 198 : 290, small ? 72 : 136);
+  blend(pose.face, {
+    look: 1.06 * cursor.x,
+    gaze: cursor.y - 0.1,
+    squint: 0,
+    wide: 0.1,
+  }, cursor.eyes);
+  blend(pose.face, {
+    hx: 8 * cursor.tilt,
+    hy: -7 + 4 * cursor.y + 2 * breath,
+    tilt: -2 + 5 * cursor.tilt + breath,
+    lean: 3 * cursor.tilt,
+  }, cursor.head);
+  pose.raise = mix(pose.raise, -6 + 1.8 * breath, cursor.head);
 
   // Compress on planted boots. Galah takes off first. Kepler needs a beat to push off.
   const crouch = beat.peak(0, 0.049, 0.085);
@@ -170,12 +187,17 @@ function perch(t, small, response) {
   const drop = peak(10.47, 11.1, 11.92);
   const awake = hold(11.98, 12.21, 12.54, 13.07);
   // One glance, a longer look back, then the feathers settle.
-  const yaw = hold(1.79, 1.985, 2.9, 3.085) + hold(6.5, 6.684, 8.11, 8.31);
+  const cursor = response.near("galah", small ? 751 : 756, small ? -106 : 86);
+  const yaw = response.turn(
+    hold(1.79, 1.985, 2.9, 3.085) + hold(6.5, 6.684, 8.11, 8.31),
+    cursor,
+  );
   const glance = hold(6.64, 6.89, 7.48, 7.85);
   const dip =
     peak(1.62, 1.76, 1.93) + peak(6.35, 6.47, 6.66) + peak(8.02, 8.08, 8.26);
   const track = hold(0.65, 0.94, 1.39, 1.65) + hold(8.39, 8.55, 9.15, 9.42);
   const breath = wave(5, 0.25);
+  const blinkEye = blink(0.8, 2.74, 4.85, 7.53, 12.88);
   const head = {
     yaw,
     angle:
@@ -227,13 +249,25 @@ function perch(t, small, response) {
     lookX: -6 * curiosity - 3 * nap - 6 * glance - 8 * track,
     lookY: 6 * lean + 4 * nap - 4 * glance,
     close: max(
-      blink(0.8, 2.74, 4.85, 7.53, 12.88),
+      blinkEye,
       hold(3.39, 3.58, 4.3, 4.6),
       hold(9.89, 10.5, 11.96, 12.08),
     ),
     wide: 1.7 * curiosity + 2.3 * awake,
     breath: 8 * breath + 7 * tuck + 14 * nap,
   };
+  // The head is drawn in left profile, then mirrored for the right profile.
+  blend(head, {
+    angle: -14 * cursor.y + 2 * breath,
+    dx: -9 * Math.abs(cursor.x),
+    dy: -10 + 13 * cursor.y - 4 * breath,
+    lookX: -6 * Math.abs(cursor.x),
+    lookY: 6 * cursor.y,
+    wide: 1.8,
+    crest: 14 + 2 * breath,
+    close: blinkEye,
+  }, cursor.head);
+
   // Galah is delighted. A quick hop leads into a head turn and a second,
   // much smaller inspection. The feet come back to the same perch.
   const pop = beat.hold(0, 0.114, 0.4, 0.65);
@@ -364,10 +398,12 @@ function analyst(t, small, response) {
     13 * top +
     11 * easeBack +
     10 * focus;
+  // Aim from Lumos's current position, including the peek over the laptop.
+  const cursor = response.near("lumos", normalX, normalY - 280 * scale);
   const behind = small ? 1302 : 1288;
   const base = small ? 255 : 299;
   const x = mix(
-    normalX - 18 * aware,
+    normalX + 7 * cursor.tilt * cursor.head - 18 * aware,
     mix(normalX, behind, shelter) -
       28 * lift +
       7 * duck -
@@ -376,7 +412,7 @@ function analyst(t, small, response) {
     jump,
   );
   const z = mix(
-    normalY - 20 * aware,
+    normalY + (6 * cursor.y - 5) * cursor.head - 20 * aware,
     base -
       49 * lift +
       (small ? 117 : 71) * duck +
@@ -385,7 +421,7 @@ function analyst(t, small, response) {
       (small ? 87 : 116) * second,
     jump,
   );
-  const pitch = mix(
+  let pitch = mix(
     1.6 * wave(3, 0.24) +
       9 * notice -
       4 * read +
@@ -397,7 +433,7 @@ function analyst(t, small, response) {
     -12 * side * lift + 7 * duck - 6 * inspect - 13 * second,
     jump,
   );
-  const dx = mix(
+  let dx = mix(
     40 +
       22 * notice -
       32 * read +
@@ -407,11 +443,14 @@ function analyst(t, small, response) {
     -32 * flinch - 72 * peekEyes + 53 * beat.hold(1.27, 1.345, 1.48, 1.58),
     jump,
   );
-  const dy = mix(
+  let dy = mix(
     11 + 21 * notice - 19 * read - 27 * peek + 16 * focus + 26 * look,
     -24 * flinch - 13 * peekEyes,
     jump,
   );
+  pitch = mix(pitch, 5 * cursor.tilt + wave(3, 0.24), cursor.head * (1 - jump));
+  dx = mix(dx, 76 * cursor.x, cursor.eyes * (1 - jump));
+  dy = mix(dy, 46 * cursor.y, cursor.eyes * (1 - jump));
   const shut = mix(
     max(
       blink(1.63, 3.81, 6.98, 9.21, 12.84, 13.12),
@@ -476,15 +515,25 @@ function scene(t, small, response) {
 // Keep gesture timing in real seconds so a flinch can finish while that clock rests.
 function makePlayer() {
   const sense = makeSense();
+  const turn = makeTurn();
+  const glances = {
+    kepler: makeGlance(),
+    galah: makeGlance(),
+    lumos: makeGlance(),
+  };
   let idle = 0;
-  return (t, dt, y, height, small, enabled) => {
+  return (t, dt, y, height, small, enabled, point) => {
     const response = sense(y, dt, height, enabled);
     if (t === 0) idle = 0;
     const freeze =
       motion(response.age).hold(0, 0.065, 1.49, 1.8) *
       smooth((response.strength - 0.34) / 0.3);
     idle += Math.min(0.065, dt) * (1 - freeze);
-    return scene(idle, small, response);
+    return scene(idle, small, {
+      ...response,
+      near: (name, cx, cy) => glances[name](freeze ? null : point, dt, cx, cy),
+      turn: (yaw, glance) => turn(yaw, glance, dt),
+    });
   };
 }
 export function Home() {
@@ -504,7 +553,8 @@ export function Home() {
       inFrame = false,
       run = !reduced.matches;
     const player = makePlayer();
-    function paint(dt = 0) {
+    const cursor = watchCursor(el);
+    function paint(dt = 0, point = null) {
       el.innerHTML = player(
         t,
         dt,
@@ -512,9 +562,11 @@ export function Home() {
         innerHeight,
         small.matches,
         !reduced.matches,
+        point,
       );
     }
     function resize() {
+      cursor.clear();
       el.setAttribute(
         "viewBox",
         small.matches ? "0 -242 1440 598" : "0 0 1440 356",
@@ -526,12 +578,13 @@ export function Home() {
       if (last === null || now - last >= 1000 / 60 - 0.6) {
         const dt = last === null ? 0 : (now - last) / 1000;
         t += Math.min(0.065, dt);
-        paint(dt);
+        paint(dt, reduced.matches ? null : cursor.sample(now));
         last = now;
       }
       raf = requestAnimationFrame(tick);
     }
     function sync() {
+      cursor.clear();
       cancelAnimationFrame(raf);
       last = null;
       if (run && inFrame && !document.hidden) raf = requestAnimationFrame(tick);
@@ -559,7 +612,7 @@ export function Home() {
     pref();
     return () => {
       io.disconnect();
-      cancelAnimationFrame(raf);
+      cursor.disconnect();
       small.removeEventListener("change", resize);
       reduced.removeEventListener("change", pref);
       document.removeEventListener("visibilitychange", sync);
