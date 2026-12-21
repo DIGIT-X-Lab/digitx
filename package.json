@@ -8,7 +8,7 @@
     "prebuild": "npm run check:typography && npm run sync:story-vendor && npm run build:lumos-workflow",
     "check:typography": "node scripts/check-typography.mjs",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/check-agent-pages.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",

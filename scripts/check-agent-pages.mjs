@@ -69,6 +69,7 @@ for (const dataset of datasets) {
   if (dataset.terms) assert(pages["datasets.md"].includes(dataset.terms));
 }
 const tools = pages["tools.md"].split(/^## /m).slice(1);
+assert(tools.length, "Empty software catalogue");
 for (const tool of tools) {
   if (tool.includes("Not yet publicly available.")) {
     assert(tool.includes("mailto:" + org.email));
@@ -85,6 +86,11 @@ for (const [i, paper] of papers.entries()) {
   const record = records[i];
   assert(record.includes("#publications/" + (paper.pubmedId || encodeURIComponent(paper.paperId))));
   if (paper.pubmedId) assert(record.includes("https://pubmed.ncbi.nlm.nih.gov/" + paper.pubmedId + "/"));
-  if (paper.doi) assert(record.toLowerCase().includes("https://doi.org/" + paper.doi.toLowerCase()));
+  if (paper.doi) {
+    // The curated DOI can override the imported value. Check the actual link
+    // against the identifier displayed alongside this specific record.
+    const doi = record.match(/\[DOI (10\.[^\]]+)\]\((https:\/\/doi\.org\/[^)]+)\)/);
+    assert(doi && decodeURI(doi[2]) === "https://doi.org/" + doi[1], paper.paperId);
+  }
 }
 console.log(`${target || "dist/"} passed. ${paths.length} guide links, four languages, ${tools.length} tools, ${datasets.length} datasets and ${papers.length} publications checked.`);

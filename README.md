@@ -38,7 +38,7 @@ The [agent guide](https://thedigitxlab.com/llms.txt) links to nine English topic
 
 Edit `public/llms.txt` when adding topics. Keep public field selection in `src/agent-pages.ts` aligned with the C1 chapters. The Vite plugin in `scripts/agent-pages-plugin.ts` also serves the files during development. Publication and news refreshes take effect on the next build.
 
-After `npm run build`, run `node scripts/check-agent-pages.mjs` to check the output. Append the preview or production URL to compare response types and file contents with that build.
+`npm run build` checks the generated files before deployment. Run `node scripts/check-agent-pages.mjs http://localhost:4173/` to compare response types and file contents with the build. The same check works with the production URL.
 
 ## Verification
 
