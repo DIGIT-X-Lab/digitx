@@ -12,3 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+# Markdown guide: https://thedigitxlab.com/llms.txt
+Sitemap: https://thedigitxlab.com/sitemap.xml

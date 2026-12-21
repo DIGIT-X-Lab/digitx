@@ -32,6 +32,14 @@ The build checks typography and prepares the vendored animation assets before cr
 
 The public site serves English, German, French and Tamil from the same build. Use `?lang=de`, `?lang=en`, `?lang=fr` or `?lang=ta` to share a language-specific URL. Only approved web portraits belong in the repository.
 
+## Reading the site without JavaScript
+
+The [agent guide](https://thedigitxlab.com/llms.txt) links to nine English topics and the full site in each language. The public Vite build generates these files from the same approved content as the interactive site. The English `/index.md` and `/llms-full.txt` have identical content. The homepage advertises the guide and Markdown alternatives, and contains the lab’s structured data.
+
+Edit `public/llms.txt` when adding topics. Keep public field selection in `src/agent-pages.ts` aligned with the C1 chapters. The Vite plugin in `scripts/agent-pages-plugin.ts` also serves the files during development. Publication and news refreshes take effect on the next build.
+
+After `npm run build`, run `node scripts/check-agent-pages.mjs` to check the output. Append the preview or production URL to compare response types and file contents with that build.
+
 ## Verification
 
 ```sh

@@ -1,0 +1,27 @@
+# DIGITX Lab
+
+> DIGITX is an academic research lab in the Department of Radiology at LMU University Hospital. We build intelligent systems to understand how the human body works in health and disease.
+
+Each Markdown file links back to the [interactive website](https://thedigitxlab.com/). For scientific findings, cite the original article using its DOI or PubMed record. Check availability and licence details for each tool before recommending it.
+
+## Research and evidence
+
+- [Research questions and methods](https://thedigitxlab.com/research.md)
+- [Software, licences, documentation and tools awaiting validation](https://thedigitxlab.com/tools.md)
+- [Datasets, access conditions and papers](https://thedigitxlab.com/datasets.md)
+- [Funded projects, partners and status](https://thedigitxlab.com/projects.md)
+- [Selected journal articles with authors, DOI and PubMed links](https://thedigitxlab.com/publications.md)
+
+## The lab
+
+- [Team, associated members and research interests](https://thedigitxlab.com/people.md)
+- [Current opportunities](https://thedigitxlab.com/opportunities.md)
+- [Contact and collaboration](https://thedigitxlab.com/contact.md)
+- [Lab news](https://thedigitxlab.com/news.md)
+
+## Optional
+
+- [All sections in English](https://thedigitxlab.com/llms-full.txt)
+- [Deutsch](https://thedigitxlab.com/index.de.md)
+- [Français](https://thedigitxlab.com/index.fr.md)
+- [தமிழ்](https://thedigitxlab.com/index.ta.md)
